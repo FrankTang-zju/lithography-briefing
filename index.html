@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>光刻机原理与中美差距深度调研 · 全量无删减终版 v9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #070a12;
+  --bg-card: #0e1320;
+  --bg-elev: #141b2d;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --euv: #c084fc;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --border: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --max-w: 1240px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  background: radial-gradient(1100px 500px at 15% -5%, rgba(56,189,248,0.09), transparent 55%),
+              radial-gradient(900px 460px at 88% 0%, rgba(192,132,252,0.08), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  font-family: Inter, "Noto Sans SC", -apple-system, sans-serif;
+  line-height: 1.65;
+  padding-bottom: 80px;
+}
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(7,10,18,0.88);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.nav-links { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+header.hero { padding: 44px 0 22px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.eyebrow { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px;
+  background: linear-gradient(90deg, #f8fafc, var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+header.hero p { color: var(--muted); font-size: 14.5px; max-width: 960px; margin-bottom: 10px; }
+
+.tag {
+  display: inline-block; font-size: 11px; line-height: 1.25;
+  padding: 2px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted);
+}
+.tag.ok { color: var(--ok); border-color: rgba(52,211,153,0.35); background: rgba(52,211,153,0.08); }
+.tag.est { color: var(--accent); border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.08); }
+.tag.rep { color: var(--warn); border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.08); }
+.tag.rumor { color: var(--danger); border-color: rgba(248,113,113,0.35); background: rgba(248,113,113,0.08); }
+.tag.unk { color: #94a3b8; border-color: rgba(148,163,184,0.3); }
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px; margin-bottom: 26px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.title { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.badge {
+  background: rgba(56,189,248,0.12); color: var(--accent);
+  font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+  border: 1px solid rgba(56,189,248,0.28);
+}
+.desc { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.lede { font-size: 15px; color: #e2e8f0; margin-bottom: 16px; line-height: 1.75; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+.tile { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+.tile .t-label { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+.tile .t-val { font-size: 24px; font-weight: 700; color: #fff; line-height: 1.2; }
+.tile .t-sub { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+ul.tight { padding-left: 1.2em; }
+ul.tight li { margin: 8px 0; color: #cbd5e1; font-size: 13.5px; }
+ul.tight li b { color: #fff; }
+
+.scroll { overflow-x: auto; margin-top: 8px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+table.tbl th { text-align: left; font-weight: 600; font-size: 12px; color: var(--accent); padding: 9px 10px; border-bottom: 1px solid var(--border); background: rgba(56,189,248,0.05); white-space: nowrap; }
+table.tbl td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+table.tbl td:first-child { color: #f8fafc; font-weight: 600; white-space: nowrap; }
+
+.stage { background: #060911; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+svg { display: block; width: 100%; height: auto; }
+
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill-live {
+  font-size: 11px; font-weight: 600; color: var(--ok);
+  border: 1px solid rgba(52,211,153,0.35); background: rgba(52,211,153,0.1);
+  padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+}
+.pill-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: pulseDot 1.2s infinite; }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.btn {
+  background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.38);
+  color: var(--accent); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.btn.ghost { background: rgba(255,255,255,0.03); border-color: var(--border); color: var(--muted); }
+
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.seg button {
+  appearance: none; border: 1px solid var(--line-2); background: rgba(255,255,255,0.02);
+  color: var(--muted); border-radius: 999px; padding: 6px 13px; cursor: pointer;
+  font: inherit; font-size: 12.5px; transition: all 0.15s ease;
+}
+.seg button:hover { color: var(--text); border-color: rgba(56,189,248,0.45); }
+.seg button.active {
+  color: #041018; background: var(--accent); border-color: var(--accent); font-weight: 700;
+}
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.info-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.info-box h4 { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.info-box p { font-size: 12.5px; color: var(--muted); }
+
+.grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 880px) { .grid-2-eq { grid-template-columns: 1fr; } }
+
+.callout {
+  padding: 13px 15px; border-radius: 12px;
+  background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.22);
+  color: var(--text); font-size: 13.5px; margin-bottom: 12px;
+}
+
+.cue {
+  margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+  background: rgba(129,140,248,0.09); border-left: 3px solid var(--accent-2);
+  font-size: 12.5px; color: #dce3f5;
+}
+.cue strong { color: #b8a6ff; }
+
+.pattern-svg { width: 100%; height: 124px; background: #05060b; border-radius: 12px; border: 1px solid var(--border); display: block; }
+
+.script-box {
+  background: rgba(129, 140, 248, 0.07);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-left: 4px solid var(--accent-2);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-top: 10px;
+}
+.script-tag { font-size: 11px; font-weight: 700; color: #c7d2fe; margin-bottom: 4px; display: inline-block; }
+.script-box p { font-size: 13px; color: #e2e8f0; line-height: 1.7; }
+
+.formula-bar {
+  display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between;
+  background: rgba(56,189,248,0.05); border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 12px; padding: 16px 18px; margin: 14px 0;
+}
+.eq-wrap .eq { font-size: 22px; font-weight: 700; font-family: "Cambria Math", "Times New Roman", serif; }
+.eq-wrap .res { color: var(--accent); }
+.eq-wrap .sub-eq { font-size: 12px; color: var(--muted); margin-top: 4px; max-width: 52ch; }
+.sliders { flex: 1; min-width: 290px; display: grid; gap: 8px; }
+.s-row { display: grid; grid-template-columns: 165px 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+.s-row label { color: var(--muted); }
+.s-row span { color: var(--accent); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.chart-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+.chart-box h3 { font-size: 14px; color: #f8fafc; margin-bottom: 4px; }
+.chart-box .c-sub { font-size: 12px; color: var(--faint); margin-bottom: 10px; }
+.bars { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: 82px 1fr 68px; gap: 8px; align-items: center; font-size: 12.5px; }
+.bar-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.bar-fill.alt { background: linear-gradient(90deg, #059669, var(--ok)); }
+.bar-fill.warn { background: linear-gradient(90deg, #d97706, var(--warn)); }
+.bar-val { text-align: right; color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.tl { list-style: none; padding-left: 20px; border-left: 2px solid rgba(56,189,248,0.28); margin: 12px 0; }
+.tl li { position: relative; margin-bottom: 14px; padding-left: 4px; }
+.tl li::before { content: ""; position: absolute; left: -26px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg-card); }
+.tl .d { font-size: 12px; color: var(--accent); font-weight: 700; }
+.tl .h { font-size: 13.5px; font-weight: 600; color: #fff; margin: 2px 0; }
+.tl .b { font-size: 12.5px; color: var(--muted); }
+.tl .m { font-size: 11.5px; color: var(--faint); margin-top: 2px; }
+
+.small { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin-top: 8px; }
+footer { text-align: center; font-size: 12px; color: var(--faint); padding: 24px 0; }
+
+/* CSS 动画 */
+@keyframes reticleScan { 0% { transform: translateX(34px); } 45% { transform: translateX(-34px); } 50% { transform: translateX(-34px); } 95% { transform: translateX(34px); } 100% { transform: translateX(34px); } }
+@keyframes waferScan { 0% { transform: translateX(-8.5px); } 45% { transform: translateX(8.5px); } 50% { transform: translateX(8.5px); } 95% { transform: translateX(-8.5px); } 100% { transform: translateX(-8.5px); } }
+@keyframes beamPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.92; } }
+.anim-reticle { animation: reticleScan 5s ease-in-out infinite; }
+.anim-wafer { animation: waferScan 5s ease-in-out infinite; }
+.anim-beam { animation: beamPulse 2.4s ease-in-out infinite; }
+
+@keyframes dropSeq1 { 0% { cy: 266; opacity: 0.95; r: 4.5; } 22% { cy: 391; opacity: 0.95; r: 4.5; } 25%,100% { cy: 391; opacity: 0; r: 7; } }
+@keyframes dropSeq2 { 0%,24% { cy: 266; opacity: 0; } 25% { cy: 266; opacity: 0.95; r: 4.5; } 47% { cy: 391; opacity: 0.95; r: 4.5; } 50%,100% { cy: 391; opacity: 0; r: 7; } }
+@keyframes dropSeq3 { 0%,49% { cy: 266; opacity: 0; } 50% { cy: 266; opacity: 0.95; r: 4.5; } 72% { cy: 391; opacity: 0.95; r: 4.5; } 75%,100% { cy: 391; opacity: 0; r: 7; } }
+@keyframes dropSeq4 { 0%,74% { cy: 266; opacity: 0; } 75% { cy: 266; opacity: 0.95; r: 4.5; } 97% { cy: 391; opacity: 0.95; r: 4.5; } 100% { cy: 391; opacity: 0; r: 7; } }
+@keyframes co2MultiFire { 0%,20%{opacity:.14} 22%,25%{opacity:.98} 26%,45%{opacity:.14} 47%,50%{opacity:.98} 51%,70%{opacity:.14} 72%,75%{opacity:.98} 76%,95%{opacity:.14} 97%,100%{opacity:.98} }
+@keyframes plasmaMultiBurst { 0%,21%{opacity:0;transform:scale(.35)} 23%{opacity:1;transform:scale(1.15)} 26%,46%{opacity:0;transform:scale(.35)} 48%{opacity:1;transform:scale(1.15)} 51%,71%{opacity:0;transform:scale(.35)} 73%{opacity:1;transform:scale(1.15)} 76%,96%{opacity:0;transform:scale(.35)} 98%{opacity:1;transform:scale(1.15)} 100%{opacity:0;transform:scale(.35)} }
+@keyframes euvMultiRays { 0%,22%{opacity:.12} 23%,27%{opacity:.92} 28%,47%{opacity:.12} 48%,52%{opacity:.92} 53%,72%{opacity:.12} 73%,77%{opacity:.92} 78%,97%{opacity:.12} 98%,100%{opacity:.92} }
+.drop-1 { animation: dropSeq1 6s linear infinite; }
+.drop-2 { animation: dropSeq2 6s linear infinite; }
+.drop-3 { animation: dropSeq3 6s linear infinite; }
+.drop-4 { animation: dropSeq4 6s linear infinite; }
+.anim-co2-multi { animation: co2MultiFire 6s linear infinite; }
+.anim-plasma-multi { transform-origin: 600px 391px; animation: plasmaMultiBurst 6s ease-out infinite; }
+.anim-euv-multi { animation: euvMultiRays 6s linear infinite; }
+
+@keyframes stepHl1 { 0%,18% { stroke:#38bdf8; stroke-width:2.5; opacity:1; } 20%,100% { stroke:#334155; stroke-width:1; opacity:0.65; } }
+@keyframes stepHl2 { 0%,19% { stroke:#334155; stroke-width:1; opacity:0.65; } 20%,38% { stroke:#38bdf8; stroke-width:2.5; opacity:1; } 40%,100% { stroke:#334155; stroke-width:1; opacity:0.65; } }
+@keyframes stepHl3 { 0%,39% { stroke:#334155; stroke-width:1; opacity:0.65; } 40%,58% { stroke:#fbbf24; stroke-width:2.5; opacity:1; } 60%,100% { stroke:#334155; stroke-width:1; opacity:0.65; } }
+@keyframes stepHl4 { 0%,59% { stroke:#334155; stroke-width:1; opacity:0.65; } 60%,78% { stroke:#34d399; stroke-width:2.5; opacity:1; } 80%,100% { stroke:#334155; stroke-width:1; opacity:0.65; } }
+@keyframes stepHl5 { 0%,79% { stroke:#334155; stroke-width:1; opacity:0.65; } 80%,98% { stroke:#34d399; stroke-width:2.5; opacity:1; } 100% { stroke:#334155; stroke-width:1; opacity:0.65; } }
+.step-box-1 { animation: stepHl1 7.5s infinite; }
+.step-box-2 { animation: stepHl2 7.5s infinite; }
+.step-box-3 { animation: stepHl3 7.5s infinite; }
+.step-box-4 { animation: stepHl4 7.5s infinite; }
+.step-box-5 { animation: stepHl5 7.5s infinite; }
+
+@keyframes waveShrink { 0%,100%{stroke-dasharray:10 8;transform:scaleX(1.15)} 50%{stroke-dasharray:4 3;transform:scaleX(0.72)} }
+@keyframes coneWiden { 0%,100%{transform:scaleX(0.75)} 50%{transform:scaleX(1.22)} }
+@keyframes pitchSplit { 0%,100%{opacity:.45} 50%{opacity:1} }
+.lev-lambda { transform-origin: 120px 62px; animation: waveShrink 3.2s ease-in-out infinite; }
+.lev-na { transform-origin: 120px 62px; animation: coneWiden 3.2s ease-in-out infinite; }
+.lev-k1 { animation: pitchSplit 3.2s ease-in-out infinite; }
+
+.paused * { animation-play-state: paused !important; }
+@media print { .nav, .controls, .seg, input[type="range"] { display: none !important; } body { background: #fff; color: #111; } .card, .tile, .info-box, .chart-box, .stage, .script-box, .formula-bar, .callout, .pattern-svg { background: #fff !important; color: #111 !important; border-color: #d1d5db !important; break-inside: avoid; } }
+
+/* ===== v9 新增：爆炸图 & ASML 产品家族矩阵 ===== */
+.exploded-wrap { background: #060911; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; overflow: hidden; margin: 14px 0 18px; }
+.exp-part { transition: transform 0.55s cubic-bezier(.2,.8,.2,1), filter 0.3s ease; cursor: pointer; }
+.exp-part:hover { filter: drop-shadow(0 0 10px rgba(56,189,248,0.55)); }
+.exploded .exp-p1 { transform: translateY(-38px); }
+.exploded .exp-p2 { transform: translateY(-20px); }
+.exploded .exp-p3 { transform: translateY(-4px); }
+.exploded .exp-p4 { transform: translateY(14px); }
+.exploded .exp-p5 { transform: translateY(32px); }
+.exploded .exp-p6 { transform: translateY(48px); }
+.exp-detail {
+  background: var(--bg-elev); border: 1px solid rgba(56,189,248,0.28);
+  border-radius: 10px; padding: 12px 15px; margin-bottom: 16px; font-size: 13px; color: #e2e8f0;
+}
+.exp-detail strong { color: var(--accent); }
+.st-ban { color: #f87171; background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.35); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.st-lic { color: #fbbf24; background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.35); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.st-ok  { color: #34d399; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.audit-box {
+  background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.28);
+  border-left: 4px solid var(--warn); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: 12.5px; color: #e2e8f0;
+}
+.audit-box h5 { color: var(--warn); font-size: 12.5px; margin-bottom: 5px; }
+
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <div class="brand"><span class="brand-dot"></span>光刻机原理与中美差距深度调研（全量无删减版 v8）</div>
+  <div class="nav-links">
+    <a href="#s1">核心结论</a>
+    <a href="#s2">分层差距&amp;爆炸图</a>
+    <a href="#m1">整机剖面</a>
+    <a href="#m2">光谱与LPP</a>
+    <a href="#m3">5步流程</a>
+    <a href="#m4">瑞利与多重图形化</a>
+    <a href="#s3">数据图表</a>
+    <a href="#s-asml">ASML产品家族</a>
+    <a href="#s4">管制时间线</a>
+    <a href="#s5">国产化分环节</a>
+    <a href="#s6">没有EUV代价</a>
+    <a href="#s7">推演与观察</a>
+    <a href="#s8">口径与来源</a>
+  </div>
+</div></nav>
+
+<div class="container">
+  <header class="hero">
+    <div class="eyebrow">Technology Gap · Full Physics Animations · Multi-Patterning · Export Controls · 2026H1 Research</div>
+    <h1>光刻机原理与中美差距深度调研（全量无删减版 v8）</h1>
+    <p>完整保留全部拟真循环动图、逐段演讲稿及《中美光刻机差距深度调研（截至 2026-06-30）》全文数据、图表、时间线与来源，并补充 <strong>i-line → High-NA EUV 代际可交互切换</strong>、<strong>多重图形化（LELE/SADP/SAQP）实时演示</strong>及<strong>“为什么不一直用 DUV？目前有什么问题？”</strong>深度剖析。</p>
+    <p style="font-size:12.5px">
+      证据分级：
+      <span class="tag ok">已证实</span> 官方/财报/监管文件/主流媒体一手报道　
+      <span class="tag est">机构估计</span> 券商、咨询机构测算　
+      <span class="tag rep">报道未证实</span> 媒体披露但官方未确认　
+      <span class="tag rumor">传闻</span> 匿名或二手消息　
+      <span class="tag unk">未知</span> 无可靠公开数据
+    </p>
+  </header>
+
+  <!-- 一、核心结论 -->
+  <section class="card" id="s1">
+    <div class="card-head"><div class="title"><span class="badge">一</span> 核心结论</div></div>
+    <p class="lede">一句话：<b>中美光刻机差距不是一个数字，而是三层</b>——整机（EUV 未见工程化整机，浸没式 DUV 还在验证）、子系统（光源有多条试验线，光学与工件台无公开商用产品）、材料与掩模（日本垄断最硬，国产最薄）。中国先进制程目前靠「存量 DUV + 多重曝光」硬撑到 7nm 级，代价是步骤、成本和良率。</p>
+    <div class="tiles">
+      <div class="tile"><div class="t-label">EUV 整机</div><div class="t-val">15–20 年</div><div class="t-sub">原型机仅能映出线条；ASML 至今未向中国交付过一台 EUV</div></div>
+      <div class="tile"><div class="t-label">浸没式 DUV</div><div class="t-val" style="font-size:18px">在测 · 未入线</div><div class="t-sub">宇量昇在 SMIC 试机；SSA800 仍在 ICRD 验证，对标 ASML 2008 年机型</div></div>
+      <div class="tile"><div class="t-label">光刻机国产化率</div><div class="t-val">2.5%</div><div class="t-sub">中信证券 2024 年口径；2025 年另有「低于 1%」口径</div></div>
+      <div class="tile"><div class="t-label">ASML 中国区收入占比</div><div class="t-val">19%</div><div class="t-sub">2026Q1 净系统销售口径；2024 年为 41%，公司指引 2026 全年约 20%</div></div>
+      <div class="tile"><div class="t-label">RAND 概率预测</div><div class="t-val">10%</div><div class="t-sub">专家认为 2030 年前量产 ≥90 wph 商用 EUV 的概率；众包预测为 45%</div></div>
+    </div>
+    <ul class="tight">
+      <li><b>EUV：没有可商业化整机，原型机刚能「映出线条」。</b>Reuters 2025-12-19 报道，深圳某高保密设施 2025 年初已组装出 EUV 原型机，采用与 ASML 相同的 LPP（激光等离子体）路线、靠逆向 ASML 设备，能产生 13.5nm 光但「做不出可用芯片」，卡在精密光学等部件；目标 2028 年试制首颗原型芯片，消息人士认为 2030 年更现实。评估相当于 ASML 2006 年水平。 <span class="tag rep">报道未证实</span></li>
+      <li><b>浸没式 DUV：在测，未进产线。</b>FT（2025-09）报道 SMIC 正在测试宇量昇的 28nm 级浸没式 DUV，多数零件国产、镜头与光源仍进口，按多重曝光瞄准 7nm 级，目标 2027 年进产线；SMEE 的 SSA800 仍在 ICRD 测试、未进任何商业晶圆厂（2026-05 芯智讯辟谣「批量交付」）。 <span class="tag ok">已证实</span> <span class="tag rep">进度未证实</span></li>
+      <li><b>当前先进制程全靠存量 DUV + 多重曝光。</b>SMIC N+2（麒麟 9000s，2023）→ N+3（麒麟 9030，2025-11，TechInsights 拆解）：7nm 级。SemiAnalysis 2026-06 拆解：N+3 最小金属间距 32.5nm、密度 113.4 MTr/mm²，略高于台积电 N6 的 107.7（N6 于 2020 年底量产）——纯 DUV 方案在密度上大约落后 5–6 年，且步骤更多、光罩更多、套刻更严、成本更高。 <span class="tag ok">已证实</span> <span class="tag est">机构估计</span></li>
+      <li><b>管制：EUV 全面禁运，浸没式 DUV 被许可卡死。</b>荷兰 2023-09-01 起对 NXT:2000i 及之后的浸没式 DUV 实施许可，ASML 称 2024-01-01 起对华基本拿不到许可；2024-09-07 起 NXT:1970i、1980i 也须荷兰许可。ASML 中国大陆收入占比从 2024 年的 41%（净系统销售）回落至 2026Q1 的 19%。 <span class="tag ok">已证实</span></li>
+      <li><b>国产化率仍极低。</b>光刻机国产化率约 2.5%（中信证券，2024 年）；整体半导体设备国产化率约 35%（芯谋研究，2025 年，2024 年普遍估计不到 25%）。大基金三期 3440 亿元（2024-05）已备案三支子基金。 <span class="tag est">机构估计</span> <span class="tag ok">已证实</span></li>
+      <li><b>时间预期分歧很大。</b>高盛（2025-09）：国产光刻机停留在 65nm，至少落后 20 年；ASML CEO 富凯（2025-03）：EUV 禁运下中国半导体将落后 10–15 年；Tom's Hardware（2025-09）：国产设备做到 10nm 以下「不会早于 2030 年」；RAND（2026-05）德尔菲专家给「2030 年前量产 ≥90 wph 商用 EUV」的概率 10%，众包预测 45%。 <span class="tag est">机构估计</span></li>
+    </ul>
+  </section>
+
+  <!-- 二、分层看差距 -->
+  <section class="card" id="s2">
+    <div class="card-head"><div class="title"><span class="badge">二</span> 分层看差距：一张表</div></div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>层级</th><th>国际水平（ASML / 盟友体系）</th><th>中国公开水平</th><th>差距判断</th><th>证据</th></tr></thead>
+        <tbody>
+          <tr><td>整机 · EUV</td><td>ASML 唯一商业化；NXE:3600D 160 wph → NXE:3800E 195–220 wph；High-NA EXE:5000/5200，NA 0.55，约 8nm 分辨率，220 wph</td><td>原型机（Reuters 2025-12，LPP 路线），能出 13.5nm 光、映出线条，做不出可用芯片；目标 2028 年试制原型芯片</td><td>15–20 年；无商用整机</td><td><span class="tag rep">报道未证实</span></td></tr>
+          <tr><td>整机 · ArF 浸没 DUV</td><td>ASML NXT:2100i（NA 1.35，≤38nm，套刻 1.3nm，295 wph）；Nikon NSR-S636E（≥280 wph）</td><td>宇量昇浸没式 DUV 在 SMIC 试机（FT 2025-09）；SMEE SSA800/10 仍在 ICRD 测试，套刻 2.3–2.5nm、150 wph（传闻口径）</td><td>约 10 年以上；对标 ASML 2008 年的 NXT:1950i</td><td><span class="tag ok">已证实</span>（在测）<span class="tag rep">进度未证实</span></td></tr>
+          <tr><td>整机 · 干式 DUV / KrF / i-line</td><td>ASML、Nikon、Canon 成熟产品线；Canon 另有纳米压印 FPA-1200NZ2C（14nm 线宽）</td><td>SMEE 有 90nm 级干式机在售（SSA600/20 等），成熟制程可用</td><td>成熟制程基本可用，先进制程无解</td><td><span class="tag ok">已证实</span></td></tr>
+          <tr><td>光源</td><td>Cymer（美国，ASML 旗下）LPP：锡滴 50,000 滴/秒、每滴两次脉冲；2026-02 ASML 宣布 1kW EUV 光源稳定输出；Trumpf 30kW CO₂ 激光</td><td>科益虹源（ArF 光源）；哈工大 DPP 放电等离子体 13.5nm 原理样机（2025-01 获奖）；清华 SSMB 原理验证（2021 Nature；2024-12 给出 1kW 方案）；华为 LDP 路线传闻</td><td>EUV 光源未到工程化；ArF 光源有国产配套</td><td><span class="tag ok">已证实</span> <span class="tag rumor">华为传闻</span></td></tr>
+          <tr><td>光学系统</td><td>Zeiss 全反射 Mo/Si 多层膜（约 40–60 层，单镜反射率约 70%，面形误差数十 pm）；High-NA 投影镜直径 1m、面形精度 20pm；6 片反射镜，光能利用率约 1%</td><td>长春光机所 / 国望光学（装调计量有布局）；无公开的商用 EUV 反射镜或高端浸没物镜</td><td>最硬的卡点之一</td><td><span class="tag ok">已证实</span> <span class="tag unk">国产商用数据未知</span></td></tr>
+          <tr><td>工件台 / 量测</td><td>ASML 自研磁浮双工件台；EUV 套刻约 1.1nm；HMI 电子束检测</td><td>华卓精科（双工件台）；启尔机电（浸没系统）</td><td>无公开商用数据</td><td><span class="tag unk">未知</span></td></tr>
+          <tr><td>光刻胶</td><td>JSR、TOK、信越、住友主导，EUV 胶份额九成以上</td><td>KrF 国产多款量产（彤程称 60 余款稳定量产）；ArF 通过客户验证、开始上量（2025 年中报）；EUV 胶无国产</td><td>成熟胶有突破，先进胶缺口最大</td><td><span class="tag ok">已证实</span> <span class="tag est">机构估计</span></td></tr>
+          <tr><td>掩模 / 掩模检测</td><td>Hoya、AGC、Corning 供掩模与掩模坯；Lasertec 掩模检测接近垄断</td><td>无公开的商用替代</td><td>日本垄断最硬</td><td><span class="tag ok">已证实</span> <span class="tag unk">国产进展未知</span></td></tr>
+          <tr><td>其他设备 / 量测</td><td>ASML、KLA、应用材料、东京电子等</td><td>新凯来（SiCarrier）2025-03 SEMICON China 展出 EPI、ALD、PVD、CVD、刻蚀、量测检测等数十类设备——目录中不含光刻机</td><td>单点突破有，整线仍不齐</td><td><span class="tag ok">已证实</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">注：套刻、wph、反射镜数量等参数来自厂商路线图与行业报道；国产机型参数多为报道口径，未经官方产品页确认。</p>
+
+    <div class="card-head" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+      <div class="title" style="font-size:16.5px"><span class="badge">爆炸图</span> 光刻机核心器件拆解（点击“展开/合拢”或点击任意器件查看详情）</div>
+      <div class="controls">
+        <button class="btn" id="btnToggleExplode">展开爆炸图</button>
+      </div>
+    </div>
+    <div class="exploded-wrap" id="expWrap">
+      <svg id="svgExploded" viewBox="0 0 1160 520" role="img" aria-label="光刻机核心器件交互式爆炸图">
+        <defs>
+          <linearGradient id="exMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e293b"/><stop offset="45%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+          <linearGradient id="exOpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.75"/><stop offset="100%" stop-color="#4f46e5" stop-opacity="0.3"/></linearGradient>
+          <linearGradient id="exCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0e7490"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#083344"/></linearGradient>
+          <linearGradient id="exGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#78350f"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
+          <linearGradient id="exGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#065f46"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+        </defs>
+        <rect width="1160" height="520" fill="#060911"/>
+        <!-- 中轴参考线 -->
+        <line x1="470" y1="30" x2="470" y2="490" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4"/>
+
+        <!-- Part 1: 光源系统 (LPP / ArF) -->
+        <g class="exp-part exp-p1" data-part="source">
+          <rect x="330" y="64" width="280" height="44" rx="8" fill="url(#exCyan)" stroke="#7dd3fc" stroke-width="1.5"/>
+          <circle cx="366" cy="86" r="9" fill="#e0f2fe"/><circle cx="394" cy="86" r="5" fill="#fbbf24"/>
+          <text x="480" y="91" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">① 光源系统（Cymer LPP / ArF 准分子）</text>
+          <line x1="610" y1="86" x2="720" y2="86" stroke="#38bdf8" stroke-dasharray="3 2"/>
+          <text x="732" y="90" fill="#7dd3fc" font-size="12">全球：1kW EUV(2026) · 国内：ArF 配套，EUV 未工程化</text>
+        </g>
+
+        <!-- Part 2: 照明系统 -->
+        <g class="exp-part exp-p2" data-part="illum">
+          <polygon points="360,122 580,122 560,162 380,162" fill="url(#exMetal)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="470" cy="142" rx="68" ry="8" fill="url(#exOpt)" stroke="#a5b4fc"/>
+          <text x="470" y="146" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">② 照明系统（匀光 / 光瞳整形）</text>
+          <line x1="570" y1="142" x2="720" y2="142" stroke="#818cf8" stroke-dasharray="3 2"/>
+          <text x="732" y="146" fill="#c7d2fe" font-size="12">蝇眼透镜/微镜阵列调节照明孔径（σ）与偏振</text>
+        </g>
+
+        <!-- Part 3: 掩模版与掩模台 -->
+        <g class="exp-part exp-p3" data-part="reticle">
+          <rect x="310" y="178" width="320" height="36" rx="5" fill="url(#exGold)" stroke="#fde68a" stroke-width="1.4"/>
+          <rect x="400" y="185" width="140" height="22" rx="2" fill="#0f172a" stroke="#fbbf24"/>
+          <line x1="418" y1="196" x2="522" y2="196" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <text x="470" y="201" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="700">③ 掩模版 + 4V 掩模扫描台</text>
+          <line x1="630" y1="196" x2="720" y2="196" stroke="#fbbf24" stroke-dasharray="3 2"/>
+          <text x="732" y="200" fill="#fde68a" font-size="12">卡点：Hoya/AGC 掩模坯 + Lasertec 检测垄断</text>
+        </g>
+
+        <!-- Part 4: 投影物镜系统 -->
+        <g class="exp-part exp-p4" data-part="optics">
+          <path d="M 380 232 L 560 232 L 542 308 L 398 308 Z" fill="url(#exMetal)" stroke="#c084fc" stroke-width="1.5"/>
+          <ellipse cx="470" cy="252" rx="64" ry="8" fill="url(#exOpt)" stroke="#e9d5ff"/>
+          <ellipse cx="470" cy="276" rx="54" ry="8" fill="url(#exOpt)" stroke="#e9d5ff"/>
+          <ellipse cx="470" cy="296" rx="40" ry="6" fill="url(#exOpt)" stroke="#e9d5ff"/>
+          <text x="470" y="274" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">④ 投影物镜（Zeiss 4× 缩印）</text>
+          <line x1="550" y1="270" x2="720" y2="270" stroke="#c084fc" stroke-dasharray="3 2"/>
+          <text x="732" y="274" fill="#e9d5ff" font-size="12">最硬卡点：EUV Mo/Si 多层膜反射镜（20pm 精度）</text>
+        </g>
+
+        <!-- Part 5: 浸没罩/真空腔与晶圆 -->
+        <g class="exp-part exp-p5" data-part="wafer">
+          <rect x="395" y="326" width="150" height="14" rx="4" fill="rgba(56,189,248,0.45)" stroke="#38bdf8"/>
+          <rect x="346" y="346" width="248" height="22" rx="4" fill="url(#exGreen)" stroke="#6ee7b7" stroke-width="1.3"/>
+          <text x="470" y="361" text-anchor="middle" fill="#022c22" font-size="11.5" font-weight="700">⑤ 光刻胶晶圆 + 浸没液/真空环境</text>
+          <line x1="594" y1="354" x2="720" y2="354" stroke="#34d399" stroke-dasharray="3 2"/>
+          <text x="732" y="358" fill="#6ee7b7" font-size="12">KrF 国产多款量产 · ArF 验证上量 · EUV 胶无国产</text>
+        </g>
+
+        <!-- Part 6: 双磁悬浮工件台与底座 -->
+        <g class="exp-part exp-p6" data-part="stage">
+          <rect x="295" y="388" width="350" height="44" rx="6" fill="url(#exMetal)" stroke="#34d399" stroke-width="1.5"/>
+          <rect x="315" y="398" width="142" height="24" rx="3" fill="#0f172a" stroke="#34d399"/>
+          <rect x="483" y="398" width="142" height="24" rx="3" fill="#0f172a" stroke="#38bdf8"/>
+          <text x="386" y="414" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">曝光台 (1V)</text>
+          <text x="554" y="414" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">量测台 (并行)</text>
+          <text x="470" y="454" text-anchor="middle" fill="#94a3b8" font-size="11">⑥ TwinScan 磁浮双工件台 + 花岗岩主动隔振基座</text>
+          <line x1="645" y1="410" x2="720" y2="410" stroke="#34d399" stroke-dasharray="3 2"/>
+          <text x="732" y="414" fill="#cbd5e1" font-size="12">EUV 套刻 ~1.1nm · 国内华卓精科/启尔机电布局</text>
+        </g>
+
+        <text x="580" y="502" text-anchor="middle" fill="#64748b" font-size="11">提示：点击“展开爆炸图”可将 6 大核心子系统沿 Z 轴拉开；点击任意器件查看技术参数与中美差距</text>
+      </svg>
+    </div>
+    <div class="exp-detail" id="expDetail">
+      <strong>当前选中：</strong>点击上方爆炸图中的任意器件（① 光源 / ② 照明 / ③ 掩模 / ④ 投影物镜 / ⑤ 晶圆与介质 / ⑥ 双工件台），查看其物理作用、国际标杆参数与国内公开进展。
+    </div>
+
+  </section>
+
+  <!-- 原理模块 01：整机剖面 4:1 同步扫描循环动图 -->
+  <section class="card" id="m1">
+    <div class="card-head">
+      <div class="title"><span class="badge">原理 01</span> 整机剖面：4:1 反向同步扫描与“干式 vs 水浸没（折射率 n）”</div>
+      <div class="controls">
+        <span class="pill-live">自动循环播放中</span>
+        <button class="btn ghost" onclick="togglePause('m1', this)">暂停动画</button>
+      </div>
+    </div>
+    <p class="desc">完整保留整机剖面循环动图：展示花岗岩隔振底座、激光源、照明镜筒、掩模台（4V）、投影物镜筒（4×）、水浸没层与双磁悬浮晶圆台（TwinScan），并清晰解答 4:1 等比缩印原理与折射率 n 的物理含义。</p>
+    <div class="stage">
+      <svg viewBox="0 0 1200 600" role="img" aria-label="光刻机整机剖面循环动图">
+        <defs>
+          <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e293b"/><stop offset="40%" stop-color="#334155"/><stop offset="70%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+          <linearGradient id="metalLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+          <linearGradient id="glassLens" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.72"/><stop offset="50%" stop-color="#6366f1" stop-opacity="0.32"/><stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.75"/></linearGradient>
+          <linearGradient id="laserFlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/><stop offset="55%" stop-color="#38bdf8" stop-opacity="0.68"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0.86"/></linearGradient>
+          <linearGradient id="granite" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1a2232"/></linearGradient>
+          <linearGradient id="waferGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#065f46"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+          <pattern id="bgGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#162033" stroke-width="0.6"/></pattern>
+        </defs>
+        <rect width="1200" height="600" fill="#060911"/><rect width="1200" height="600" fill="url(#bgGrid)"/>
+        <rect x="290" y="504" width="660" height="42" rx="4" fill="url(#granite)" stroke="#475569" stroke-width="1.5"/>
+        <text x="620" y="530" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="600">花岗岩主动隔振基座 (Active Air-Mount Base)</text>
+        <rect x="350" y="46" width="540" height="458" rx="8" fill="rgba(15,23,42,0.5)" stroke="rgba(148,163,184,0.22)" stroke-width="1.5"/>
+        <rect x="52" y="68" width="184" height="96" rx="8" fill="url(#metalLight)" stroke="#38bdf8" stroke-width="1.5"/>
+        <rect x="68" y="84" width="152" height="28" rx="4" fill="#0b1220" stroke="#334155"/>
+        <circle cx="88" cy="98" r="5" fill="#34d399"/><circle cx="106" cy="98" r="5" fill="#38bdf8"/>
+        <text x="144" y="102" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">准分子激光器</text>
+        <text x="144" y="136" text-anchor="middle" fill="#94a3b8" font-size="11">193 nm DUV 脉冲光源</text>
+        <rect x="236" y="104" width="176" height="20" fill="url(#metalDark)" stroke="#475569"/>
+        <line class="anim-beam" x1="236" y1="114" x2="412" y2="114" stroke="#38bdf8" stroke-width="4"/>
+        <line x1="406" y1="106" x2="424" y2="124" stroke="#e2e8f0" stroke-width="4"/>
+        <rect x="442" y="78" width="196" height="96" rx="6" fill="url(#metalDark)" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="466" y="94" width="148" height="12" rx="6" fill="url(#glassLens)" stroke="#818cf8" stroke-width="1"/>
+        <rect x="480" y="120" width="120" height="12" rx="6" fill="url(#glassLens)" stroke="#818cf8" stroke-width="1"/>
+        <rect x="492" y="146" width="96" height="10" rx="5" fill="url(#glassLens)" stroke="#818cf8" stroke-width="1"/>
+        <polygon class="anim-beam" points="496,174 584,174 594,214 486,214" fill="url(#laserFlow)"/>
+        <rect x="372" y="214" width="336" height="26" rx="3" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+        <g class="anim-reticle"><rect x="478" y="218" width="124" height="18" rx="2" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/><line x1="496" y1="227" x2="584" y2="227" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4 3"/></g>
+        <path d="M 468 246 L 612 246 L 612 288 L 598 304 L 598 364 L 574 404 L 506 404 L 482 364 L 482 304 L 468 288 Z" fill="url(#metalDark)" stroke="#64748b" stroke-width="1.5"/>
+        <ellipse cx="540" cy="270" rx="54" ry="8" fill="url(#glassLens)" stroke="#a5b4fc" stroke-width="1"/>
+        <ellipse cx="540" cy="312" rx="46" ry="9" fill="url(#glassLens)" stroke="#a5b4fc" stroke-width="1"/>
+        <ellipse cx="540" cy="352" rx="38" ry="8" fill="url(#glassLens)" stroke="#a5b4fc" stroke-width="1"/>
+        <ellipse cx="540" cy="386" rx="26" ry="5" fill="url(#glassLens)" stroke="#a5b4fc" stroke-width="1"/>
+        <polygon class="anim-beam" points="494,246 586,246 562,404 518,404" fill="url(#laserFlow)"/>
+        <polygon class="anim-beam" points="518,404 562,404 548,430 532,430" fill="url(#laserFlow)"/>
+        <rect x="518" y="420" width="44" height="10" rx="2" fill="rgba(56,189,248,0.72)" stroke="#38bdf8" stroke-width="1"/>
+        <rect x="378" y="450" width="324" height="36" rx="4" fill="url(#metalLight)" stroke="#34d399" stroke-width="1.5"/>
+        <g class="anim-wafer"><rect x="424" y="434" width="232" height="10" rx="3" fill="url(#waferGrad)" stroke="#6ee7b7" stroke-width="1"/><rect x="530" y="432" width="20" height="14" rx="2" fill="#fbbf24" opacity="0.9"/></g>
+        <rect x="722" y="450" width="150" height="36" rx="4" fill="url(#metalLight)" stroke="#38bdf8" stroke-width="1.2"/>
+        <rect x="738" y="434" width="118" height="10" rx="3" fill="#0f766e" stroke="#38bdf8" stroke-width="1"/>
+        <rect x="777" y="376" width="40" height="34" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+        <line x1="797" y1="410" x2="797" y2="434" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+        <g font-size="11.5">
+          <rect x="42" y="184" width="242" height="148" rx="8" fill="#0d1526" stroke="#fbbf24" stroke-opacity="0.45"/>
+          <text x="56" y="206" fill="#fbbf24" font-weight="700">4:1 反向同步扫描如何等比缩印？</text>
+          <text x="56" y="226" fill="#cbd5e1" font-size="11">• 掩模图形尺寸是晶圆目标尺寸的 4 倍</text>
+          <text x="56" y="244" fill="#94a3b8" font-size="11">• 物镜光学放大倍率 M = 1/4（缩印 4×）</text>
+          <text x="56" y="262" fill="#94a3b8" font-size="11">• 曝光狭缝固定，掩模台走 4·Δx 时，</text>
+          <text x="56" y="278" fill="#34d399" font-size="11">  晶圆台反向走 1·Δx（V_mask = 4·V_wafer）</text>
+          <text x="56" y="298" fill="#cbd5e1" font-size="11">• 抵消倒像物镜反转，整场无拖影缩印</text>
+          <line x1="236" y1="362" x2="378" y2="466" stroke="#34d399" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="52" y="368" fill="#34d399" font-weight="700">曝光晶圆台（速度 1V）</text>
+          <text x="52" y="386" fill="#94a3b8" font-size="11">反向同步扫描，完成后步进下一场</text>
+        </g>
+        <g font-size="11.5">
+          <rect x="926" y="110" width="242" height="278" rx="8" fill="#0d1526" stroke="#38bdf8" stroke-opacity="0.45"/>
+          <text x="940" y="132" fill="#38bdf8" font-weight="700">折射率 n 是什么单位？干什么用？</text>
+          <text x="940" y="154" fill="#fbbf24" font-size="11" font-weight="600">1. 单位：无量纲（没有物理单位）</text>
+          <text x="940" y="172" fill="#94a3b8" font-size="11">n = 真空光速 c / 介质相速度 v</text>
+          <text x="940" y="198" fill="#34d399" font-size="11" font-weight="600">2. 干什么用？（水浸 vs 干式）</text>
+          <text x="940" y="218" fill="#cbd5e1" font-size="11">• 干式空气：n ≈ 1.00</text>
+          <text x="940" y="236" fill="#38bdf8" font-size="11">• 水浸超纯水：n ≈ 1.44（193 nm 下）</text>
+          <text x="940" y="256" fill="#94a3b8" font-size="11">• NA = n·sinθ；有效波长变为 λ₀ / n</text>
+          <text x="940" y="274" fill="#34d399" font-size="11">• 有效 NA 抬高至 ~1.35，印得更细</text>
+          <text x="940" y="302" fill="#94a3b8" font-size="10.5">• 难点：高速扫描下水膜不能有气泡、</text>
+          <text x="940" y="318" fill="#94a3b8" font-size="10.5">  残留水滴或温差扰动折射率。</text>
+        </g>
+      </svg>
+    </div>
+    <div class="script-box">
+      <span class="script-tag">配套演讲稿 · 原理 01（约 2.5 分钟）</span>
+      <p>“我们先看整机剖面。光刻机的工作过程可以概括为‘把 4 倍放大的掩模电路图，通过镜头缩印到晶圆上’。掩模台和晶圆台做反向同步扫描，速度是 4 比 1，一片曝光场打完，晶圆台再步进到下一块区域，同时右边还有测量台提前量测下一片晶圆。那为什么做到先进制程要‘用水浸没’？早期干式光刻，镜头和晶圆之间是空气，折射率 n 大约是 1（n 是光速比值，没有物理单位）。后来把空气换成高纯水——水的折射率大约 1.44——光在水里的有效波长变短，数值孔径 NA 抬高到 1.35 左右。代价是水膜必须极薄、极稳、不能有气泡，否则光路一抖就会出缺陷。”</p>
+    </div>
+  </section>
+
+  <!-- 原理模块 02：光谱对比 + LPP 真空腔体连续多滴循环动图 -->
+  <section class="card" id="m2">
+    <div class="card-head">
+      <div class="title"><span class="badge">原理 02</span> 光谱差异（EUV vs 其他光）与 LPP 真空腔体连续多滴激发</div>
+      <div class="controls">
+        <span class="pill-live">连续多滴循环播放中</span>
+        <button class="btn ghost" onclick="togglePause('m2', this)">暂停动画</button>
+      </div>
+    </div>
+    <p class="desc">完整保留光谱对比条与慢速连续多滴 LPP 真空腔体动图，解答：为什么用锡？为什么打成等离子体？LPP 真空腔体为什么是真空的？</p>
+    <div class="stage">
+      <svg viewBox="0 0 1200 660" role="img" aria-label="光谱对比与EUV LPP真空腔体连续多滴循环动图">
+        <defs>
+          <radialGradient id="plasmaGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#e879f9"/><stop offset="70%" stop-color="#9333ea" stop-opacity="0.45"/><stop offset="100%" stop-color="#9333ea" stop-opacity="0"/></radialGradient>
+          <linearGradient id="chamberMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+          <linearGradient id="specBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c084fc"/><stop offset="35%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#34d399"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+        </defs>
+        <rect width="1200" height="660" fill="#050810"/>
+        <rect x="32" y="18" width="1136" height="162" rx="12" fill="#0b101d" stroke="#1e293b"/>
+        <text x="52" y="44" fill="#e2e8f0" font-size="14" font-weight="700">一、EUV（13.5 nm）与其他光的可视化直观对比（对数波长示意）</text>
+        <rect x="64" y="66" width="1072" height="14" rx="7" fill="url(#specBar)"/>
+        <circle cx="140" cy="73" r="6" fill="#f3e8ff" stroke="#c084fc" stroke-width="2"/><text x="140" y="100" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700">EUV 13.5 nm</text><text x="140" y="116" text-anchor="middle" fill="#94a3b8" font-size="10.5">极紫外 · 真空反射</text>
+        <circle cx="420" cy="73" r="5" fill="#bae6fd" stroke="#38bdf8" stroke-width="2"/><text x="420" y="100" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">DUV 193 / 248 nm</text><text x="420" y="116" text-anchor="middle" fill="#94a3b8" font-size="10.5">深紫外 · 透射/浸没</text>
+        <circle cx="680" cy="73" r="5" fill="#bbf7d0" stroke="#34d399" stroke-width="2"/><text x="680" y="100" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">i-line 365 nm</text><text x="680" y="116" text-anchor="middle" fill="#94a3b8" font-size="10.5">近紫外 · 传统透镜</text>
+        <circle cx="960" cy="73" r="5" fill="#fed7aa" stroke="#fb923c" stroke-width="2"/><text x="960" y="100" text-anchor="middle" fill="#fb923c" font-size="12" font-weight="700">可见光 400–700 nm</text><text x="960" y="116" text-anchor="middle" fill="#94a3b8" font-size="10.5">日常照明/摄影光波</text>
+        <text x="64" y="148" fill="#cbd5e1" font-size="12">核心差异：13.5 nm EUV 几乎被所有物质强烈吸收（空气和玻璃透镜都会挡住光），因此必须“改用反射镜 + 抽真空”。</text>
+
+        <text x="32" y="210" fill="#e2e8f0" font-size="14" font-weight="700">二、LPP 真空腔体连续多滴激发循环动图</text>
+        <rect x="44" y="346" width="176" height="92" rx="8" fill="url(#metalLight)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="132" y="376" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">CO₂ 脉冲激光器</text>
+        <text x="132" y="396" text-anchor="middle" fill="#38bdf8" font-size="11">30kW 双脉冲轰击</text>
+        <rect x="220" y="380" width="90" height="22" fill="url(#metalDark)" stroke="#475569"/>
+        <rect x="310" y="232" width="580" height="396" rx="18" fill="url(#chamberMetal)" stroke="#64748b" stroke-width="2.5"/>
+        <rect x="322" y="244" width="556" height="372" rx="12" fill="#070b16" stroke="#334155" stroke-width="1"/>
+        <text x="600" y="268" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">高真空腔体（防空气吸收 13.5 nm EUV · 氢气缓冲防锡污染）</text>
+        <rect x="556" y="206" width="88" height="44" rx="4" fill="url(#metalLight)" stroke="#fbbf24" stroke-width="1.2"/>
+        <text x="600" y="226" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="600">锡滴发生器</text>
+        <text x="600" y="241" text-anchor="middle" fill="#cbd5e1" font-size="9.5">50,000 滴/秒</text>
+        <line x1="600" y1="250" x2="600" y2="570" stroke="rgba(251,191,36,0.18)" stroke-dasharray="4 4"/>
+        <circle class="drop-1" cx="600" cy="266" r="4.5" fill="#fbbf24"/>
+        <circle class="drop-2" cx="600" cy="266" r="4.5" fill="#fbbf24"/>
+        <circle class="drop-3" cx="600" cy="266" r="4.5" fill="#fbbf24"/>
+        <circle class="drop-4" cx="600" cy="266" r="4.5" fill="#fbbf24"/>
+        <rect x="562" y="572" width="76" height="42" rx="4" fill="url(#metalLight)" stroke="#64748b"/>
+        <text x="600" y="598" text-anchor="middle" fill="#cbd5e1" font-size="11">废锡收集器</text>
+        <path d="M 382 288 Q 324 391 382 494" fill="none" stroke="#a855f7" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 378 288 Q 320 391 378 494" fill="none" stroke="#f3e8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon class="anim-co2-multi" points="310,386 310,396 595,391" fill="#38bdf8"/>
+        <circle class="anim-plasma-multi" cx="600" cy="391" r="44" fill="url(#plasmaGlow)"/>
+        <g class="anim-euv-multi">
+          <line x1="600" y1="391" x2="364" y2="322" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="600" y1="391" x2="350" y2="391" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="600" y1="391" x2="364" y2="460" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="364,322 364,460 890,391" fill="rgba(192,132,252,0.22)"/>
+        </g>
+        <rect x="876" y="358" width="28" height="66" rx="3" fill="url(#metalLight)" stroke="#c084fc" stroke-width="1.5"/>
+        <circle cx="890" cy="391" r="6" fill="#fbbf24"/>
+        <polygon class="anim-euv-multi" points="896,387 896,395 978,412 978,370" fill="rgba(192,132,252,0.32)"/>
+        <g font-size="12">
+          <text x="992" y="358" fill="#c084fc" font-weight="700">中间焦点 (IF)</text>
+          <text x="992" y="376" fill="#94a3b8" font-size="11">13.5 nm EUV 光束输出</text>
+          <rect x="936" y="454" width="228" height="148" rx="8" fill="#0d1526" stroke="#334155"/>
+          <text x="950" y="478" fill="#fbbf24" font-weight="700">为什么是“锡 + 等离子体 + 真空”？</text>
+          <text x="950" y="500" fill="#cbd5e1" font-size="11">1. 选锡：13.5 nm 辐射效率高、熔点适中</text>
+          <text x="950" y="520" fill="#cbd5e1" font-size="11">2. 打等离子体：为了“造光”而非聚焦</text>
+          <text x="950" y="540" fill="#cbd5e1" font-size="11">3. 收集镜：把光反射聚焦至中间焦点</text>
+          <text x="950" y="560" fill="#cbd5e1" font-size="11">4. 抽真空：防空气吸收 EUV 与污染</text>
+          <text x="950" y="582" fill="#94a3b8" font-size="10.5">6 片反射镜后光能利用率仅约 1%</text>
+        </g>
+      </svg>
+    </div>
+    <div class="script-box">
+      <span class="script-tag">配套演讲稿 · 原理 02（约 3.5 分钟）</span>
+      <p>“普通光、DUV 到 13.5 纳米的 EUV，波长越短越精细，但到了 13.5 纳米，几乎所有东西都会强烈吸收它，连空气和玻璃透镜都会把光吞掉。所以 EUV 光源必须在真空里造出来。为什么用‘锡’？因为锡在高温电离成等离子体时，能在 13.5 纳米附近发出很强的光，而且熔点不高，方便做成连续的小锡滴。注意：用激光把锡滴打成等离子体，目的不是‘聚焦’，而是‘造出 13.5 纳米的光’！光发出来之后，再靠旁边那面多层膜收集镜把光反射并汇聚到中间焦点。整个腔体必须抽真空，第一是不让空气把 EUV 光吸收掉，第二是配合氢气缓冲保持镜面洁净。”</p>
+    </div>
+  </section>
+
+  <!-- 原理模块 03：5 步工艺流程循环高亮动图 -->
+  <section class="card" id="m3">
+    <div class="card-head">
+      <div class="title"><span class="badge">原理 03</span> 工艺流程图：晶圆截面 5 步图形转写（循环高亮动图）</div>
+      <div class="controls">
+        <span class="pill-live">自动循环播放中</span>
+        <button class="btn ghost" onclick="togglePause('m3', this)">暂停动画</button>
+      </div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 1200 264" role="img" aria-label="光刻工艺5步循环高亮动图">
+        <rect width="1200" height="264" fill="#050810"/>
+        <defs>
+          <linearGradient id="siSub" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+          <linearGradient id="oxLayer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#115e59"/></linearGradient>
+        </defs>
+        <g transform="translate(26, 20)"><rect class="step-box-1" width="204" height="222" rx="10" fill="#0d1322" stroke="#334155"/><text x="102" y="26" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">1. 旋涂光刻胶</text><rect x="24" y="138" width="156" height="30" fill="url(#siSub)" stroke="#475569"/><rect x="24" y="114" width="156" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="24" y="92" width="156" height="22" fill="#f59e0b" fill-opacity="0.88" stroke="#fbbf24"/><text x="102" y="190" text-anchor="middle" fill="#94a3b8" font-size="11">均匀旋涂光敏胶并前烘</text></g>
+        <text x="240" y="132" text-anchor="middle" fill="#475569" font-size="20" font-weight="700">→</text>
+        <g transform="translate(254, 20)"><rect class="step-box-2" width="204" height="222" rx="10" fill="#0d1322" stroke="#334155"/><text x="102" y="26" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">2. 对准与曝光</text><rect x="24" y="48" width="38" height="10" fill="#64748b"/><rect x="86" y="48" width="32" height="10" fill="#64748b"/><rect x="142" y="48" width="38" height="10" fill="#64748b"/><rect x="62" y="58" width="24" height="34" fill="#38bdf8" fill-opacity="0.5"/><rect x="118" y="58" width="24" height="34" fill="#38bdf8" fill-opacity="0.5"/><rect x="24" y="138" width="156" height="30" fill="url(#siSub)" stroke="#475569"/><rect x="24" y="114" width="156" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="24" y="92" width="156" height="22" fill="#f59e0b" fill-opacity="0.88" stroke="#fbbf24"/><rect x="62" y="92" width="24" height="22" fill="#38bdf8" fill-opacity="0.85"/><rect x="118" y="92" width="24" height="22" fill="#38bdf8" fill-opacity="0.85"/><text x="102" y="190" text-anchor="middle" fill="#94a3b8" font-size="11">按标记套准后缩印曝光</text></g>
+        <text x="468" y="132" text-anchor="middle" fill="#475569" font-size="20" font-weight="700">→</text>
+        <g transform="translate(482, 20)"><rect class="step-box-3" width="204" height="222" rx="10" fill="#0d1322" stroke="#334155"/><text x="102" y="26" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">3. 显影成形</text><rect x="24" y="138" width="156" height="30" fill="url(#siSub)" stroke="#475569"/><rect x="24" y="114" width="156" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="24" y="92" width="38" height="22" fill="#f59e0b" fill-opacity="0.9"/><rect x="86" y="92" width="32" height="22" fill="#f59e0b" fill-opacity="0.9"/><rect x="142" y="92" width="38" height="22" fill="#f59e0b" fill-opacity="0.9"/><text x="102" y="190" text-anchor="middle" fill="#94a3b8" font-size="11">显影洗去受光区(正胶)</text></g>
+        <text x="696" y="132" text-anchor="middle" fill="#475569" font-size="20" font-weight="700">→</text>
+        <g transform="translate(710, 20)"><rect class="step-box-4" width="204" height="222" rx="10" fill="#0d1322" stroke="#334155"/><text x="102" y="26" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">4. 等离子体刻蚀</text><line x1="74" y1="60" x2="74" y2="108" stroke="#34d399" stroke-width="2" stroke-dasharray="3 2"/><line x1="130" y1="60" x2="130" y2="108" stroke="#34d399" stroke-width="2" stroke-dasharray="3 2"/><rect x="24" y="138" width="156" height="30" fill="url(#siSub)" stroke="#475569"/><rect x="24" y="114" width="38" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="86" y="114" width="32" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="142" y="114" width="38" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="24" y="92" width="38" height="22" fill="#f59e0b" fill-opacity="0.9"/><rect x="86" y="92" width="32" height="22" fill="#f59e0b" fill-opacity="0.9"/><rect x="142" y="92" width="38" height="22" fill="#f59e0b" fill-opacity="0.9"/><text x="102" y="190" text-anchor="middle" fill="#94a3b8" font-size="11">刻蚀暴露的目标层</text></g>
+        <text x="924" y="132" text-anchor="middle" fill="#475569" font-size="20" font-weight="700">→</text>
+        <g transform="translate(938, 20)"><rect class="step-box-5" width="236" height="222" rx="10" fill="#0d1322" stroke="#334155"/><text x="118" y="26" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">5. 去胶与转写完成</text><rect x="40" y="138" width="156" height="30" fill="url(#siSub)" stroke="#475569"/><rect x="40" y="114" width="38" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="102" y="114" width="32" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><rect x="158" y="114" width="38" height="24" fill="url(#oxLayer)" stroke="#14b8a6"/><text x="118" y="190" text-anchor="middle" fill="#34d399" font-size="11">剥离残余胶，进入下一层</text></g>
+      </svg>
+    </div>
+    <div class="script-box">
+      <span class="script-tag">配套演讲稿 · 原理 03（约 2 分钟）</span>
+      <p>“光刻胶本身不是最终电路，它只是中间的‘模板胶’。第一步涂胶，让晶圆表面有一层均匀的光敏胶；第二步对准曝光，光透过掩模照到胶上，让受光区域发生化学变化；第三步显影，把变软或该洗掉的胶洗掉，留下抗蚀图形；第四步刻蚀，光刻胶挡住的地方保住，没挡住的地方被刻蚀出沟槽；第五步去胶，把剩下的胶洗干净，图形就留在了晶圆材料层上。这一套做完一层，再做下一层。”</p>
+    </div>
+  </section>
+
+  <!-- 原理模块 04：瑞利公式三大杠杆循环动图 + 代际可交互切换 + 多重图形化演示 -->
+  <section class="card" id="m4">
+    <div class="card-head">
+      <div class="title"><span class="badge">原理 04</span> 瑞利公式（CD = k₁ · λ / NA）：代际交互、三大优化动图与多重图形化</div>
+      <div class="controls">
+        <span class="pill-live">杠杆动图循环中</span>
+        <button class="btn ghost" onclick="togglePause('m4', this)">暂停动画</button>
+      </div>
+    </div>
+
+    <div class="info-grid" style="grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));">
+      <div class="info-box">
+        <h4>① 缩短波长 λ（降分子）：波段压缩动图</h4>
+        <div class="stage" style="margin:8px 0 10px;"><svg viewBox="0 0 340 120"><rect width="340" height="120" fill="#050810"/><text x="14" y="22" fill="#94a3b8" font-size="11">波长 λ 变短 → 衍射斑收缩</text><line x1="20" y1="62" x2="220" y2="62" stroke="#1e293b" stroke-width="1"/><line class="lev-lambda" x1="20" y1="62" x2="220" y2="62" stroke="#c084fc" stroke-width="3.5"/><circle cx="265" cy="62" r="24" fill="rgba(192,132,252,0.16)" stroke="#c084fc" stroke-dasharray="3 2"/><circle cx="265" cy="62" r="11" fill="rgba(56,189,248,0.45)" stroke="#38bdf8"/><text x="265" y="102" text-anchor="middle" fill="#cbd5e1" font-size="10.5">衍射光斑变小</text></svg></div>
+        <p>从 365/248/193 nm 到 13.5 nm EUV，波长越短分辨率越高，但 EUV 必须全真空与多层反射镜。</p>
+      </div>
+      <div class="info-box">
+        <h4>② 提高数值孔径 NA（增分母）：聚光锥角扩张动图</h4>
+        <div class="stage" style="margin:8px 0 10px;"><svg viewBox="0 0 340 120"><rect width="340" height="120" fill="#050810"/><text x="14" y="22" fill="#94a3b8" font-size="11">NA = n·sinθ 增大 → 聚光锥角张开</text><g class="lev-na"><polygon points="120,34 45,96 195,96" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.5"/></g><line x1="30" y1="96" x2="210" y2="96" stroke="#34d399" stroke-width="2.5"/><text x="272" y="56" text-anchor="middle" fill="#38bdf8" font-size="10.5">水浸 n≈1.44</text><text x="272" y="74" text-anchor="middle" fill="#c084fc" font-size="10.5">High-NA 0.55</text><text x="272" y="94" text-anchor="middle" fill="#94a3b8" font-size="10">景深/视场受限</text></svg></div>
+        <p>增大聚光角或提升介质折射率 n 可提高 NA，但景深骤减、视场缩小，对晶圆平整度要求极高。</p>
+      </div>
+      <div class="info-box">
+        <h4>③ 压低工艺因子 k₁（挖极限）：多重图形化拆解动图</h4>
+        <div class="stage" style="margin:8px 0 10px;"><svg viewBox="0 0 340 120"><rect width="340" height="120" fill="#050810"/><text x="14" y="22" fill="#94a3b8" font-size="11">单次稀疏曝光 → 多次/自对准加密节距</text><rect x="34" y="42" width="16" height="22" fill="#fbbf24"/><rect x="94" y="42" width="16" height="22" fill="#fbbf24"/><rect x="154" y="42" width="16" height="22" fill="#fbbf24"/><g class="lev-k1"><rect x="34" y="78" width="10" height="22" fill="#34d399"/><rect x="64" y="78" width="10" height="22" fill="#38bdf8"/><rect x="94" y="78" width="10" height="22" fill="#34d399"/><rect x="124" y="78" width="10" height="22" fill="#38bdf8"/><rect x="154" y="78" width="10" height="22" fill="#34d399"/><rect x="184" y="78" width="10" height="22" fill="#38bdf8"/></g><text x="272" y="56" text-anchor="middle" fill="#fbbf24" font-size="10">单次曝光</text><text x="272" y="88" text-anchor="middle" fill="#34d399" font-size="10">LELE/SADP/SAQP</text></svg></div>
+        <p>靠计算光刻（OPC）与多重图形化压低 k₁，是无 EUV 条件下的现实突围路径，但代价是工序、光罩与成本飙升。</p>
+      </div>
+    </div>
+
+    <!-- 新增：i-line / KrF / ArF干式 / ArFi浸没 / EUV / High-NA EUV 可交互切换 -->
+    <div class="formula-bar">
+      <div class="eq-wrap">
+        <div style="font-size:12px;color:var(--faint);margin-bottom:4px">点击切换光刻代际预设，或拖动滑块实时估算</div>
+        <div class="seg" id="genSeg"></div>
+        <div class="eq">CD = k₁ · λ / NA = <span class="res" id="eqResult">42.9 nm</span></div>
+        <div class="sub-eq" id="genNote">ArFi：193 nm + 水浸抬高有效 NA；中国先进逻辑主要依赖此路径。（λ=193 nm，注：此处为 CD 估算值，不等同于制程节点名称）</div>
+      </div>
+      <div class="sliders">
+        <div class="s-row"><label for="slideLambda">曝光波长 λ (nm)</label><input type="range" id="slideLambda" min="13.5" max="365" step="0.5" value="193" /><span id="lblLambda">193.0</span></div>
+        <div class="s-row"><label for="slideNA">数值孔径 NA</label><input type="range" id="slideNA" min="0.30" max="1.55" step="0.01" value="1.35" /><span id="lblNA">1.35</span></div>
+        <div class="s-row"><label for="slideK1">工艺因子 k₁</label><input type="range" id="slideK1" min="0.25" max="0.60" step="0.01" value="0.30" /><span id="lblK1">0.30</span></div>
+      </div>
+    </div>
+
+    <!-- 新增：多重图形化：DUV 如何“拼”出更小间距？ -->
+    <div class="info-box" style="margin-top:14px">
+      <h4>多重图形化：DUV 如何“拼”出更小间距？</h4>
+      <p style="font-size:13px;margin-bottom:10px">当单次曝光受限于 λ 与 NA 无法直接印出极密线条时，用多次曝光或侧墙自对准把间距拆细：</p>
+      <div class="seg" id="patSeg"></div>
+      <svg class="pattern-svg" id="patSvg" viewBox="0 0 540 132"></svg>
+      <p id="patNote" style="font-size:13px;margin-top:10px">单次曝光（SE）：1 次曝光 + 1 次刻蚀，间距受单次瑞利极限约束，步骤最少、成本最低。</p>
+      <div class="audit-box">
+        <h5>交互图审核与表述校正（v9 修订）</h5>
+        <ul class="tight" style="margin-top:4px">
+          <li><b>修正线条数量与倍数关系：</b>此前示意中单次曝光画 3 条、LELE 与 SADP 均画 6 条（且未标明 1× / 2× / 4× 密度倍增关系），容易混淆。现已统一校准为同一视场宽度下：<b>单次曝光 = 3 线（1×）</b> → <b>LELE = 6 线（2×，两次曝光交错）</b> → <b>SADP = 6 线（2×，侧墙自对准，对准误差更低）</b> → <b>SAQP = 12 线（4×，两次侧墙倍增）</b>。</li>
+          <li><b>补充工艺本质区别：</b>LELE 依赖两次光刻间的套刻对准（Overlay）；SADP / SAQP 通过薄膜沉积侧墙（Spacer）定义间距，虽对单次套刻依赖降低，但增加了沉积、刻蚀与切割（Cut Mask）步骤，综合复杂度与成本陡增。</li>
+        </ul>
+      </div>
+      <div class="cue"><strong>代价一句话：</strong>每多一次曝光/刻蚀/沉积，<strong>套刻误差（Overlay）</strong>容忍度就更小，掩模成本、周期与良率风险都会同步放大。</div>
+    </div>
+
+    <div class="script-box">
+      <span class="script-tag">配套演讲稿 · 原理 04（约 3 分钟）</span>
+      <p>“瑞利公式 CD 等于 k₁ 乘以 λ 除以 NA，最初来自 19 世纪光学家瑞利对光学分辨率极限的研究。大家可以用上面这组按钮直观切换从 i-line、KrF、ArF 干式、ArFi 浸没到 EUV 和 High-NA EUV 的参数跃迁。要让 CD 变小，行业就盯住三个方向：压低 λ、抬高 NA、压低 k₁。在没有 EUV 的时候，国内主要靠 DUV 浸没机台配合 LELE、SADP、SAQP 多重图形化去‘拼’出更小的金属间距，但每多拆一次图形，套刻误差预算、掩模成本和周期都会陡增。”</p>
+    </div>
+  </section>
+
+  <!-- 三、数据图表 -->
+  <section class="card" id="s3">
+    <div class="card-head"><div class="title"><span class="badge">三</span> 数据图表（2026H1 调研完整数据）</div></div>
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h3>ASML 中国大陆收入占比（占总营收，2019–2025）</h3>
+        <div class="c-sub">2024 年 36.1%（101.95 / 282.63 亿欧元）；净系统销售口径为 41%。2025 年另有净销售口径 33%。2026Q1 为 19%（净系统销售），公司指引 2026 全年约 20%。</div>
+        <div class="bars">
+          <div class="bar-row"><span>2019</span><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div><span class="bar-val">11.7%</span></div>
+          <div class="bar-row"><span>2020</span><div class="bar-track"><div class="bar-fill" style="width:41%"></div></div><span class="bar-val">16.6%</span></div>
+          <div class="bar-row"><span>2021</span><div class="bar-track"><div class="bar-fill" style="width:37%"></div></div><span class="bar-val">14.7%</span></div>
+          <div class="bar-row"><span>2022</span><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><span class="bar-val">13.8%</span></div>
+          <div class="bar-row"><span>2023</span><div class="bar-track"><div class="bar-fill" style="width:66%"></div></div><span class="bar-val">26.3%</span></div>
+          <div class="bar-row"><span>2024</span><div class="bar-track"><div class="bar-fill warn" style="width:90%"></div></div><span class="bar-val">36.1%</span></div>
+          <div class="bar-row"><span>2025</span><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><span class="bar-val">29.1%</span></div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>ASML EUV 年出货台数（2020–2025）</h3>
+        <div class="c-sub">2025 年 EUV 销售 116 亿欧元、48 台，同比增长 39%；2025 年总营收 326.7 亿欧元，研发 47 亿欧元（占 14%）。</div>
+        <div class="bars">
+          <div class="bar-row"><span>2020</span><div class="bar-track"><div class="bar-fill alt" style="width:58%"></div></div><span class="bar-val">31 台</span></div>
+          <div class="bar-row"><span>2021</span><div class="bar-track"><div class="bar-fill alt" style="width:79%"></div></div><span class="bar-val">42 台</span></div>
+          <div class="bar-row"><span>2022</span><div class="bar-track"><div class="bar-fill alt" style="width:75%"></div></div><span class="bar-val">40 台</span></div>
+          <div class="bar-row"><span>2023</span><div class="bar-track"><div class="bar-fill alt" style="width:100%"></div></div><span class="bar-val">53 台</span></div>
+          <div class="bar-row"><span>2024</span><div class="bar-track"><div class="bar-fill alt" style="width:83%"></div></div><span class="bar-val">44 台</span></div>
+          <div class="bar-row"><span>2025</span><div class="bar-track"><div class="bar-fill alt" style="width:91%"></div></div><span class="bar-val">48 台</span></div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>公开估计：落后多少年</h3>
+        <div class="c-sub">各机构口径不同（EUV 整机 vs 半导体整体 vs 光刻机），横向对比仅供参考。</div>
+        <div class="bars">
+          <div class="bar-row"><span>高盛2025-09</span><div class="bar-track"><div class="bar-fill warn" style="width:100%"></div></div><span class="bar-val">≥20 年</span></div>
+          <div class="bar-row"><span>富凯2025-03</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="bar-val">10–15年</span></div>
+          <div class="bar-row"><span>路透2025-12</span><div class="bar-track"><div class="bar-fill warn" style="width:95%"></div></div><span class="bar-val">15–20年</span></div>
+          <div class="bar-row"><span>国产浸没DUV</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">≈18 年</span></div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>RAND 2026-05：国产光刻机量产概率</h3>
+        <div class="c-sub">德尔菲专家（专家小组）与众包预测两种口径。</div>
+        <div class="bars">
+          <div class="bar-row"><span>DUV 专家</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span class="bar-val">25%</span></div>
+          <div class="bar-row"><span>DUV 众包</span><div class="bar-track"><div class="bar-fill alt" style="width:62%"></div></div><span class="bar-val">37%</span></div>
+          <div class="bar-row"><span>EUV 专家</span><div class="bar-track"><div class="bar-fill warn" style="width:17%"></div></div><span class="bar-val">10%</span></div>
+          <div class="bar-row"><span>EUV 众包</span><div class="bar-track"><div class="bar-fill alt" style="width:75%"></div></div><span class="bar-val">45%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 新增：ASML 产品家族全景梳理与对华出口管制矩阵 -->
+  <section class="card" id="s-asml">
+    <div class="card-head">
+      <div class="title"><span class="badge">ASML</span> 产品家族全景梳理：关键参数、最新销售与对华出口管制</div>
+    </div>
+    <p class="desc">基于 ASML 官方产品页与 Q3 2026 财报数据整理：2026 Q3 ASML 总净销售额创纪录达 <b>€117 亿</b>（€116.62 亿，含系统销售 €84 亿及已装机管理 €33 亿；EUV 系统销售 €41 亿、含 1 台 High-NA EUV；共售出 113 台新机与 8 台二手设备），预计 2026 全年中国区占总净销售额约 <b>20%</b>。</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>平台 / 代表机型</th>
+            <th>光源 / 波长</th>
+            <th>NA / 分辨率</th>
+            <th>产率 (wph)</th>
+            <th>适用节点 / 定位</th>
+            <th>最新销售 / 部署情况</th>
+            <th>能否出口中国</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>High-NA EUV<br><span class="small">EXE:5000 / 5200B</span></td>
+            <td>EUV<br>13.5 nm</td>
+            <td>0.55<br>~8 nm</td>
+            <td>~185–220</td>
+            <td>亚 2nm 逻辑、前沿 DRAM</td>
+            <td>Q3 2026 售出 1 台；Intel 18A 部分关键层已双认证量产</td>
+            <td><span class="st-ban">禁止出口</span><br><span class="small">荷美 EUV 全面禁运</span></td>
+          </tr>
+          <tr>
+            <td>Low-NA EUV<br><span class="small">NXE:3600D / 3800E</span></td>
+            <td>EUV<br>13.5 nm</td>
+            <td>0.33<br>~13 nm</td>
+            <td>160 → 195–220</td>
+            <td>7/5/3/2nm 逻辑、HBM/DRAM</td>
+            <td>2026 年预计产出 ~65 台；台积电/三星/Intel/SK海力士/美光采购</td>
+            <td><span class="st-ban">禁止出口</span><br><span class="small">从未向中国交付过一台</span></td>
+          </tr>
+          <tr>
+            <td>高端 ArF 浸没<br><span class="small">NXT:2000i / 2050i / 2100i / 2150i</span></td>
+            <td>ArFi<br>193 nm（水浸）</td>
+            <td>1.35<br>≤38 nm</td>
+            <td>~295</td>
+            <td>先进制程关键/中关键层、多重曝光</td>
+            <td>2026 年全行业浸没式合计预计出货 ~130 台</td>
+            <td><span class="st-ban">基本禁批</span><br><span class="small">2023-09 起需荷兰许可，2024 起基本拿不到</span></td>
+          </tr>
+          <tr>
+            <td>中端 ArF 浸没<br><span class="small">NXT:1970i / 1980i / 1980Di / 1980Fi</span></td>
+            <td>ArFi<br>193 nm（水浸）</td>
+            <td>1.35<br>≤38 nm</td>
+            <td>高产率</td>
+            <td>成熟及中关键层（可多重曝光）</td>
+            <td>中国市场主力需求机型，支撑扩产与存量替代</td>
+            <td><span class="st-lic">严格许可</span><br><span class="small">1970i/1980i 2024-09 起须荷兰许可；1980Di 成熟用途有条件可售</span></td>
+          </tr>
+          <tr>
+            <td>ArF 干式<br><span class="small">XT:1460K 等</span></td>
+            <td>ArF dry<br>193 nm（空气）</td>
+            <td>~0.93<br>~65 nm</td>
+            <td>高产率</td>
+            <td>65nm 及以上非关键层</td>
+            <td>持续交付，配合先进产线与成熟厂</td>
+            <td><span class="st-ok">可出口</span><br><span class="small">常规合规审批即可</span></td>
+          </tr>
+          <tr>
+            <td>KrF / i-line 成熟<br><span class="small">NXT:870B / XT:860N / XT:400M / XT:260</span></td>
+            <td>KrF 248 nm<br>i-line 365 nm</td>
+            <td>干式<br>≥80–110 nm+</td>
+            <td>最高 400 wph</td>
+            <td>功率/模拟/封装/成熟逻辑存储</td>
+            <td>大批量成熟出货，非 AI 先进制程瓶颈</td>
+            <td><span class="st-ok">可出口</span><br><span class="small">正常商业贸易</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">说明：美国众议院 2026 年 4 月提出《MATCH Act》试图进一步全面禁止对华浸没式 DUV 及相关服务，截至 2026-06 尚未立法生效。实际出口边界仍以荷兰政府现行许可条例及美国 BIS 规则为准。</p>
+  </section>
+
+  <!-- 四、出口管制时间线 -->
+  <section class="card" id="s4">
+    <div class="card-head"><div class="title"><span class="badge">四</span> 出口管制时间线（2018 → 2026.06）</div></div>
+    <ul class="tl">
+      <li><div class="d">2019-04 → 2019-11</div><div class="h">中芯国际订购 EUV，许可到期未交付</div><div class="b">中芯国际 2019 年 4 月订购一台 EUV（约 1.2 亿美元），原计划 2019 年底交付；2019-11 ASML 称对华 EUV 出口许可已到期、等待荷兰政府续期，期间无法发货。2026-01 ASML 再次确认：至今没有一台 EUV 交付中国。</div><div class="m"><span class="tag ok">已证实</span> 凤凰网转日经 2019-11-07；CGTN 2026-01-30</div></li>
+      <li><div class="d">2022-10-07</div><div class="h">美国 BIS 临时最终规则</div><div class="b">管制先进计算芯片与半导体制造设备（含光刻），新增两项外国直接产品（FDP）规则、对「美国人」的限制，并对 28 家实体扩围 FDP。</div><div class="m"><span class="tag ok">已证实</span> 87 FR 62186，2022-10-13 公示</div></li>
+      <li><div class="d">2023-01</div><div class="h">美日荷政治谅解</div><div class="b">三方达成限制对华出口先进设备的政治谅解，未公布文本。</div><div class="m"><span class="tag ok">已证实</span> 财新 2023-07-03 引《纽约时报》</div></li>
+      <li><div class="d">2023-03-31 → 2023-07-23</div><div class="h">日本 6 类 23 种设备出口许可</div><div class="b">覆盖清洗、沉积、光刻、刻蚀等，涉及 Nikon、Canon、东京电子等，2023-07-23 生效。</div><div class="m"><span class="tag ok">已证实</span> CGTN 2023-03-31</div></li>
+      <li><div class="d">2023-06-30 → 2023-09-01</div><div class="h">荷兰《先进半导体制造设备法规》生效</div><div class="b">许可对象为 TWINSCAN NXT:2000i 及之后的浸没式 DUV。ASML 称已取得覆盖至 2023 年底的许可，并明确「自 2024-01-01 起基本拿不到」对华许可。</div><div class="m"><span class="tag ok">已证实</span> 荷兰政府 2023-06-30；财新 2023-06-30；澎湃 2023-09-01</div></li>
+      <li><div class="d">2023-10-17</div><div class="h">美国规则扩围</div><div class="b">ASML 称 NXT:1980Di 原则上也会被涵盖（仅当用于先进制造时），影响约 15% 的对华销售；并称管制未落实到荷兰同意。</div><div class="m"><span class="tag ok">已证实</span> Reuters / US News 2023-10-18；财新 2023-10-18</div></li>
+      <li><div class="d">2024-09-06 → 2024-09-07</div><div class="h">荷兰把 NXT:1970i、1980i 纳入本国许可</div><div class="b">此前由美国单方面管辖的两款机型收归荷兰审批；ASML 称对 2024 年及长期财务展望无影响，当日股价跌 1.6%。</div><div class="m"><span class="tag ok">已证实</span> government.nl 2024-09-06</div></li>
+      <li><div class="d">2024-12-02</div><div class="h">美国一揽子规则</div><div class="b">新增 24 类半导体设备（含光刻、刻蚀、沉积、量测、清洗）、3 类软件、HBM 管制、140 家实体清单新增，以及 SME FDP、Footnote 5 FDP，并降低 de minimis 门槛。</div><div class="m"><span class="tag ok">已证实</span> BIS 新闻稿 2024-12-02</div></li>
+      <li><div class="d">2025-01-15 → 2025-04-01</div><div class="h">荷兰新增量测 / 检测设备许可</div><div class="b">自 2023-09-01 以来的第二次修改。</div><div class="m"><span class="tag ok">已证实</span> government.nl 2025-01-15；JETRO 2025-04-02</div></li>
+      <li><div class="d">2025-09-29 → 2025-11-12</div><div class="h">美国「关联企业规则」：发布后暂停一年</div><div class="b">被列清单或受限实体持股 ≥50% 的子公司自动受限（90 FR 47201）；2025-11-12 BIS 宣布暂停一年至 2026-11-09。</div><div class="m"><span class="tag ok">已证实</span> federalregister.gov 2025-11-12</div></li>
+      <li><div class="d">2025-10-09 → 2025-11</div><div class="h">中国稀土管制扩围，随后暂停一年</div><div class="b">引入 0.1% 价值阈值和域外 FDP 规则；ASML 光刻机的磁体、光学抛光依赖稀土，是最主要的直接反制杠杆。</div><div class="m"><span class="tag ok">已证实</span> 商务部公告 2025-10-09</div></li>
+      <li><div class="d">2026-04-02 → 2026-04-22</div><div class="h">美国众议院《MATCH Act》提出并过外委会</div><div class="b">要求盟友 150 天内对齐管制，并全面禁止对华 DUV 浸没式光刻机及相关服务；04-16 推出放宽版（仍保留全中国范围的浸没式限制）。截至 2026-06-30 尚未立法生效。</div><div class="m"><span class="tag ok">已证实</span>（已宣布、未生效）Reuters / Economic Times 2026-04-16</div></li>
+      <li><div class="d">2026-04-15</div><div class="h">ASML 2026Q1 业绩</div><div class="b">净销售 87.7 亿欧元，净利 27.6 亿欧元；中国大陆占净系统销售 19%（环比下降 17 个百分点），韩国占 45%；全年预期上调至 360–400 亿欧元。</div><div class="m"><span class="tag ok">已证实</span> TrendForce 2026-04-15</div></li>
+    </ul>
+    <div class="info-box">
+      <h4>截至 2026-06 的实际可售边界</h4>
+      <ul class="tight">
+        <li><b>EUV：</b>事实性禁运（荷兰自 2020 年起纳入许可，从未发证）。</li>
+        <li><b>浸没式 DUV：</b>NXT:2000i 及以后（2050i、2100i、2150i）受荷兰许可，2024 年起对华基本不批；NXT:1970i、1980i 自 2024-09-07 起须荷兰许可。</li>
+        <li><b>仍可售：</b>干式 ArF、KrF、i-line 及存量机型的服务与升级（经许可）；NXT:1980Di 的成熟制程用途在美方规则下有条件可售（2023 年口径）。</li>
+        <li><b>2025-11 至 2026-06：</b>没有新的荷兰法规；美方暂停的是关联企业规则，不是光刻限制；新增压力来自国会（MATCH Act，未成法）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 五、中国国产化：分环节现状 -->
+  <section class="card" id="s5">
+    <div class="card-head"><div class="title"><span class="badge">五</span> 中国国产化：分环节现状</div></div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>环节 / 主体</th><th>公开进展</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>上海微电子 SMEE</td><td>SSA600/20（90nm ArF dry）是唯一公开在售的前道机型；SSA800/10（28nm 浸没）自 2020 年宣布后反复传闻，2024-09 仍未上官网产品表；2026-05 芯智讯辟谣「批量交付、良率 90%」，确认仍在 ICRD 测试；2024-10 撤回 IPO 辅导。</td><td><span class="tag ok">已证实</span> <span class="tag rep">进度未证实</span></td></tr>
+          <tr><td>宇量昇（上海）</td><td>FT 2025-09：SMIC 正在测试其 28nm 级浸没式 DUV，可经多重曝光做 7nm；多数零件国产、部分仍进口；新凯来为股东；2024 年底被列入美实体清单；目标 2027 年进产线。Tom's Hardware 判断约相当于 ASML 2008 年的 NXT:1950i。</td><td><span class="tag rep">报道未证实</span></td></tr>
+          <tr><td>华为系 / 深圳 EUV 原型</td><td>Reuters 2025-12-19：深圳某高保密设施 2025 年初组装出 LPP 路线 EUV 原型机，靠逆向 ASML，体积大于商用机；能出 13.5nm 光但做不出可用芯片，卡在精密光学；2025-12 只能映出线条；目标 2028 年试制原型芯片，消息人士认为 2030 更现实；团队有前 ASML 工程师。2025-03 另有「华为东莞 LDP EUV 2025 试产」的匿名传闻。</td><td><span class="tag rep">报道未证实</span> <span class="tag rumor">LDP 传闻</span></td></tr>
+          <tr><td>新凯来 SiCarrier</td><td>2025-03 SEMICON China 首次参展，展出 EPI、ALD、PVD、CVD、刻蚀、量测检测等数十类设备，目录不含光刻机；Nikkei 称其已具备 300mm、28nm 及更成熟节点的光刻能力（仅一家报道）。深圳重大产业投资集团控股，与华为深度关联。</td><td><span class="tag ok">已证实</span> <span class="tag rep">光刻能力未证实</span></td></tr>
+          <tr><td>光源 / 光学 / 零部件</td><td>科益虹源（ArF 光源）、启尔机电（浸没系统）、华卓精科（双工件台）、国望光学（镜头）；哈工大赵永蓬团队 DPP 13.5nm 光源获省级转化大赛一等奖（原理样机，未公布功率与寿命）；清华 SSMB 2021 年 Nature 完成原理验证，2024-12 预印本给出 1kW 方案，结论是工程化仍需突破；长春光机所被拍到 EUV 物镜装调干涉仪。</td><td><span class="tag ok">已证实</span> <span class="tag unk">功率 / 寿命未知</span></td></tr>
+          <tr><td>光刻胶 / 材料</td><td>南大光电、北京科华、徐州博康、彤程；KrF 国产多款稳定量产（彤程称 60 余款）；ArF 通过客户验证、开始「切线上量」（2025 年中报）；EUV 胶无国产。</td><td><span class="tag ok">已证实</span> <span class="tag est">自给率口径分歧大</span></td></tr>
+          <tr><td>资金与产能</td><td>大基金三期 2024-05 注册、3440 亿元；2025-01 备案三支子基金：华芯鼎新 930.93 亿、国投集新 710.71 亿、国家人工智能产业投资基金 600.60 亿；SMIC 2025 年资本开支 81 亿美元、8 英寸等效月产能 105.9 万片（同比 +11.1 万片）、产能利用率 93.5%；SEMI：2025 年中国大陆设备支出约 493 亿美元；芯谋：2025 年设备国产化率约 35%。</td><td><span class="tag ok">已证实</span> <span class="tag est">机构估计</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 六、没有 EUV 的代价 + 新增议题：为什么不一直用 DUV？目前有什么问题？ -->
+  <section class="card" id="s6">
+    <div class="card-head"><div class="title"><span class="badge">六</span> 没有 EUV 的代价：多重曝光与“为什么不一直用 DUV？”</div></div>
+    <p class="desc">SMIC 的 7nm 级（N+2、N+3）是用 193nm 浸没式 DUV + 多重曝光做出来的。SemiAnalysis STEEL 实验室 2026-06 拆解 N+3（麒麟 9030，Mate 80，2025-11）：最小金属间距 32.5nm（Intel 18A 为 36nm），M0 层用 SAQP（台积电 N6 为 SADP），晶体管密度 113.4 MTr/mm²，略高于台积电 N6 的 107.7，但比 Intel 18A 高密度库低约 38%。台积电 N6 于 2020 年底量产，说明纯 DUV 方案在密度上大约落后 5–6 年。</p>
+    <p class="small" style="margin-bottom:14px">代价被概括为：工艺步骤更多、光罩更多、套刻更严、成本更高、良率挑战大。EUV 层数随节点上升（N7+ 4 层、N5 14 层、N3 超过 20 层，ASML 口径）；台积电先进制程晶圆价从 N7 的约 1 万美元/片一路涨到 N2 的约 3 万美元、A16 预计 4.5 万美元。DUV 7nm 与 EUV 5nm 的权威单片成本对比数字，在 2026-06 前没有可引用的公开来源。<span class="tag unk">未知</span></p>
+
+    <!-- 新增议题：为什么不一直用 DUV？目前有什么问题？ -->
+    <div class="grid-2-eq" style="margin-bottom:16px">
+      <div class="info-box">
+        <h4>核心追问：既然能多重图形化，为什么不一直用 DUV？</h4>
+        <div class="callout">多重图形化本质是“用更多道工序换更小间距”，在规模量产中会迅速撞上成本、周期与良率墙。</div>
+        <ul class="tight">
+          <li><b>工序与周期拉长：</b>每多拆分一次曝光/刻蚀/沉积，掩模版数量与机台占用时间成倍增加，晶圆厂整体吞吐量下降。</li>
+          <li><b>套刻误差（Overlay）累积：</b>多层对准的误差容忍度越来越紧，需要更密集的量测与返工控制，否则芯片良率大幅波动。</li>
+          <li><b>综合制造成本逆转：</b>在更先进节点的关键层，EUV 虽然单台机台昂贵，但能用更少掩模和更短工艺链完成图形化，商业经济性优于极限多重图形化。</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>目前 DUV 路线与 EUV 攻坚面临什么现实问题？</h4>
+        <div class="callout">当前的核心矛盾不仅在于“能不能印出来”，更在于“良率、成本、供应链与长期演进空间”。</div>
+        <ul class="tight">
+          <li><b>DUV 物理与经济天花板：</b>以 N+3 为代表的 DUV 多重曝光虽能逼近 TSMC N6 级密度，但相比 N5/N3/N2 及 GAA 节点，工艺复杂度、耗材与良率爬坡压力显著更大。</li>
+          <li><b>EUV 核心工程卡点：</b>13.5 nm 光被几乎所有材料强吸收，需全真空环境、原子级平整度的 Mo/Si 多层膜反射镜、高功率 LPP 锡滴光源，并克服反射掩模零缺陷与光子散粒噪声。</li>
+          <li><b>隐形短板制约整线：</b>高端光刻胶（ArF/EUV 胶）、光掩模及检测设备（Lasertec 等）、精密光学与套刻量测同样决定量产良率与可持续迭代能力。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h3>EUV 层数随节点上升（层）</h3>
+        <div class="c-sub">ASML 口径：N7+ 4 层、N5 14 层、N3 超过 20 层。</div>
+        <div class="bars">
+          <div class="bar-row"><span>N7+</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-val">4 层</span></div>
+          <div class="bar-row"><span>N5</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="bar-val">14 层</span></div>
+          <div class="bar-row"><span>N3</span><div class="bar-track"><div class="bar-fill warn" style="width:100%"></div></div><span class="bar-val">20+ 层</span></div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <h3>台积电先进制程晶圆价（万美元 / 片）</h3>
+        <div class="c-sub">媒体转述，非台积电披露；A16 为预计价。</div>
+        <div class="bars">
+          <div class="bar-row"><span>N7</span><div class="bar-track"><div class="bar-fill alt" style="width:22%"></div></div><span class="bar-val">1.0 万</span></div>
+          <div class="bar-row"><span>N5</span><div class="bar-track"><div class="bar-fill alt" style="width:36%"></div></div><span class="bar-val">1.6 万</span></div>
+          <div class="bar-row"><span>N3</span><div class="bar-track"><div class="bar-fill alt" style="width:44%"></div></div><span class="bar-val">2.0 万</span></div>
+          <div class="bar-row"><span>N2</span><div class="bar-track"><div class="bar-fill warn" style="width:67%"></div></div><span class="bar-val">3.0 万</span></div>
+          <div class="bar-row"><span>A16</span><div class="bar-track"><div class="bar-fill warn" style="width:100%"></div></div><span class="bar-val">4.5 万</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 七、推演与观察指标 -->
+  <section class="card" id="s7">
+    <div class="card-head"><div class="title"><span class="badge">七</span> 推演：时间表、替代路线与观察指标</div></div>
+    <div class="scroll" style="margin-bottom:14px">
+      <table class="tbl">
+        <thead><tr><th>情景 / 口径</th><th>关键判断</th><th>依据</th></tr></thead>
+        <tbody>
+          <tr><td>悲观</td><td>国产光刻机停留在 65nm，至少落后 20 年；ASML 从 65nm 做到 &lt;3nm 用了 20 年、约 400 亿美元研发与资本开支。</td><td>高盛 2025-09-02 <span class="tag est">机构估计</span></td></tr>
+          <tr><td>中性偏悲观</td><td>EUV 禁运下中国半导体落后 10–15 年。</td><td>ASML CEO 富凯 2025-03 <span class="tag est">机构估计</span></td></tr>
+          <tr><td>中性</td><td>宇量昇浸没 DUV 目标 2027 年入线；国产设备做到 10nm 以下不会早于 2030 年；EUV 原型 2028 年试制原型芯片、2030 年更现实。</td><td>FT / Tom's Hardware 2025-09；Reuters 2025-12 <span class="tag rep">报道未证实</span></td></tr>
+          <tr><td>乐观（概率化）</td><td>RAND 德尔菲专家：2026 年前量产 ≥140 wph 商用 DUV 概率 25%；2030 年前量产 ≥90 wph 商用 EUV 概率 10%。众包预测对应 37% 和 45%。</td><td>RAND 2026-05 <span class="tag est">机构估计</span></td></tr>
+          <tr><td>替代路线</td><td>Canon 纳米压印 FPA-1200NZ2C：最小线宽 14nm，2024-09 交付美国得州 TIE，厂方称价格为 EUV 的「少一位数」、耗电 1/10，计划年销 10–20 台；已切入存储验证（SK 海力士 3D NAND 测试）。国产璞璘科技 2025-08 交付首台半导体级步进式 NIL，2026-06 交付光芯片厂。电子束直写、X 射线、SSMB、DSA 截至 2026-06 均无量产级产能公开数据。</td><td>Canon 2024-09-26；观察者网 2026-06-11 <span class="tag ok">已证实</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box">
+      <h4>未来 12–24 个月看什么信号</h4>
+      <ul class="tight">
+        <li>宇量昇 / 中芯国际浸没式 DUV 是否在 2027 年按计划进产线并达到良率门槛；</li>
+        <li>ASML 中国大陆收入占比：2024 年 41%（净系统销售）→ 2026Q1 19% → 公司指引全年约 20%；</li>
+        <li>中国光刻机进口额：2024 年 107.24 亿美元 → 2025 年 106.2 亿美元（另一口径）；海关「分步重复光刻机」2025 年进口 196 台（同比 −18.3%）、5.24 亿美元（同比 −35.2%）；</li>
+        <li>Canon 纳米压印在 DRAM / NAND 的量产机台数；</li>
+        <li>High-NA EUV 订单节奏（ASML 预计 2026H2–2027 出现）；</li>
+        <li>MATCH Act 是否成法；美国关联企业规则 2026-11-09 暂停到期后是否恢复。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 八、口径说明与主要来源 -->
+  <section class="card" id="s8">
+    <div class="card-head"><div class="title"><span class="badge">八</span> 口径说明与主要来源</div></div>
+    <p class="small"><b>口径差异：</b>ASML 中国占比有「净系统销售」与「总营收」两种口径（2024 年分别为 41% 与 36.1%）；光刻机进口额有海关税号口径（2025 年 106.2 亿美元）与「分步重复光刻机」细分口径（2025 年 5.24 亿美元、196 台），作图与引用时须固定一个口径；全球光刻机市场规模 SEMI 口径与中商产业研究院口径相差较大（2024 年「超 230 亿美元」vs「约 315 亿美元」）。</p>
+    <p class="small"><b>主要来源（按日期）：</b>ASML 年报与业绩材料（2024-01、2025-01-29、2026-01-28、2026-04-15）；ASML 2021-09-29 SEC 8-K 路线图附件；Nikon 官网产品页（2025-03-18）；Canon 新闻稿（2023-10-13、2024-09-26）；荷兰政府 government.nl（2023-06-30、2024-09-06、2025-01-15）；美国 BIS / Federal Register（2022-10-13、2024-12-02、2025-11-12）；日本经济产业省（2023-03-31）；财新（2023-06-30、2023-10-18、2026-01-29）；Reuters / Tom's Hardware（2023-10-18、2025-09-17、2025-12-19）；FT（2025-09-16）；TrendForce（2024-01-25、2025-03-10、2025-09-17、2026-04-15）；SemiAnalysis STEEL（2026-06，经快科技转述 2026-06-17）；RAND《How to Forecast China's Lithography Leap》RRA4482-1（2026-05）；高盛（2025-09-02，经新浪财经）；中信证券（2025-03，经新浪财经）；芯谋研究（2026-04，经上市公司年报转述）；中国电子专用设备工业协会（2026-01-23）；中国海关 / 中商产业研究院（2023-11、2025-12）；观察者网（2026-06-11）；芯智讯（2026-05-10）；财联社（2025-09-14）。</p>
+    <p class="small"><b>本报告只采用 2026-06-30 前公开发布的信息</b>；2026 年 7 月之后的报道、传闻与预测均未纳入。部分来源为媒体转述，原始报告未逐篇核对原文。</p>
+  </section>
+
+  <footer>调研整理：CC · 供慧哥内部参考 · 全量无删减整合版 v8 · 事实与估计已分级标注，请以原始来源为准</footer>
+</div>
+
+<script>
+function togglePause(sectionId, btn) {
+  const el = document.getElementById(sectionId);
+  const paused = el.classList.toggle('paused');
+  btn.textContent = paused ? '继续动画' : '暂停动画';
+}
+
+// 瑞利公式代际可交互预设（i-line / KrF / ArF干式 / ArFi浸没 / EUV / High-NA EUV）
+const GENS = {
+  "i-line": { lambda: 365, na: 0.65, k1: 0.50, note: "365 nm 汞灯：成熟制程与封装/功率器件常见。" },
+  "KrF": { lambda: 248, na: 0.80, k1: 0.40, note: "248 nm 准分子激光：约 130–90 nm 及成熟逻辑/存储。" },
+  "ArF干式": { lambda: 193, na: 0.93, k1: 0.35, note: "193 nm 干式：空气介质，NA 受限。" },
+  "ArFi浸没": { lambda: 193, na: 1.35, k1: 0.30, note: "ArFi：193 nm + 水浸抬高有效 NA；中国先进逻辑主要依赖此路径。" },
+  "EUV": { lambda: 13.5, na: 0.33, k1: 0.40, note: "13.5 nm EUV：真空多层反射镜，单次曝光可印更密图形。" },
+  "High-NA EUV": { lambda: 13.5, na: 0.55, k1: 0.35, note: "0.55 NA EUV：视场减半，面向更先进节点与后续演进。" }
+};
+let curGen = "ArFi浸没";
+const genSeg = document.getElementById("genSeg");
+const slideLambda = document.getElementById('slideLambda');
+const slideNA = document.getElementById('slideNA');
+const slideK1 = document.getElementById('slideK1');
+const lblLambda = document.getElementById('lblLambda');
+const lblNA = document.getElementById('lblNA');
+const lblK1 = document.getElementById('lblK1');
+const eqResult = document.getElementById('eqResult');
+const genNote = document.getElementById('genNote');
+
+Object.keys(GENS).forEach((k) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = k;
+  b.dataset.k = k;
+  if (k === curGen) b.classList.add("active");
+  b.addEventListener("click", () => {
+    curGen = k;
+    [...genSeg.children].forEach((x) => x.classList.toggle("active", x.dataset.k === k));
+    slideLambda.value = GENS[k].lambda;
+    slideNA.value = GENS[k].na;
+    slideK1.value = GENS[k].k1;
+    updateRayleigh();
+  });
+  genSeg.appendChild(b);
+});
+
+function updateRayleigh() {
+  const l = parseFloat(slideLambda.value);
+  const na = parseFloat(slideNA.value);
+  const k1 = parseFloat(slideK1.value);
+  lblLambda.textContent = l.toFixed(1);
+  lblNA.textContent = na.toFixed(2);
+  lblK1.textContent = k1.toFixed(2);
+  eqResult.textContent = ((k1 * l) / na).toFixed(1) + ' nm';
+  genNote.textContent = GENS[curGen].note + "（当前 λ=" + l.toFixed(1) + " nm，注：此处为 CD 估算值，不等同于制程节点名称）";
+}
+slideLambda.addEventListener('input', updateRayleigh);
+slideNA.addEventListener('input', updateRayleigh);
+slideK1.addEventListener('input', updateRayleigh);
+updateRayleigh();
+
+// 多重图形化：DUV 如何“拼”出更小间距？
+const PAT = {
+  "单次曝光": { n: 3, w: 18, pitchLabel: "密度 1×（3 线） · 1 次曝光", note: "单次曝光（SE）：受单次 λ/NA 物理极限约束，光罩最少（1 套）、成本最低。" },
+  "LELE": { n: 6, w: 12, pitchLabel: "密度 2×（6 线） · 2 次曝光交错", note: "LELE（双曝光刻蚀）：拆分两套掩模交错曝光，节距减半，但极度敏感于两次光刻间的套刻误差（Overlay）。" },
+  "SADP": { n: 6, w: 12, pitchLabel: "密度 2×（6 线） · 侧墙自对准倍增", note: "SADP（自对准双图形）：1 次心轴曝光后靠沉积侧墙（Spacer）定义线宽，避免第二次密线套刻，但需额外沉积/刻蚀与 Cut 掩模。" },
+  "SAQP": { n: 12, w: 8, pitchLabel: "密度 4×（12 线） · 两次侧墙倍增", note: "SAQP（自对准四重图形）：连续做两次 SADP 实现 4 倍密度倍增（如 SMIC N+3 M0 层），步骤、掩模与缺陷控制难度达到 DUV 极限。" }
+};
+let mode = "单次曝光";
+const patSeg = document.getElementById("patSeg");
+Object.keys(PAT).forEach((k) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = k;
+  b.dataset.k = k;
+  if (k === mode) b.classList.add("active");
+  b.addEventListener("click", () => {
+    mode = k;
+    [...patSeg.children].forEach((x) => x.classList.toggle("active", x.dataset.k === k));
+    drawPat();
+
+// 爆炸图展开与器件点击详情
+const btnToggleExplode = document.getElementById('btnToggleExplode');
+const expWrap = document.getElementById('expWrap');
+const expDetail = document.getElementById('expDetail');
+let isExploded = false;
+if (btnToggleExplode) {
+  btnToggleExplode.addEventListener('click', () => {
+    isExploded = !isExploded;
+    expWrap.classList.toggle('exploded', isExploded);
+    btnToggleExplode.textContent = isExploded ? '合拢爆炸图' : '展开爆炸图';
+  });
+}
+const PART_INFO = {
+  source: '<strong>① 光源系统：</strong>ASML 采用 Cymer LPP 路线，Trumpf 30kW CO₂ 激光以 50,000 滴/秒双脉冲轰击熔融锡滴产生 13.5nm EUV，2026-02 已宣布 1kW 稳定输出。国内 ArF 光源有科益虹源配套，EUV 光源（DPP/SSMB/LPP）尚未工程化。',
+  illum: '<strong>② 照明系统：</strong>通过蝇眼透镜组与微镜阵列对激光束进行匀光、偏振控制和照明孔径（σ）整形，决定光强均匀性与离轴照明分辨率提升能力。',
+  reticle: '<strong>③ 掩模版与 4V 掩模台：</strong>承载 4× 放大电路母版，EUV 改用反射式多层膜掩模。Hoya、AGC、Corning 主导掩模坯，Lasertec 接近垄断 EUV 掩模检测，是日本垄断最硬环节。',
+  optics: '<strong>④ 投影物镜系统：</strong>由 Zeiss 制造，DUV 为石英/萤石透镜组；EUV 为 6 片 Mo/Si 多层膜反射镜（面形精度 ~20pm），单镜反射率 ~70%，全光路光能利用率仅 ~1%，是整机最硬的卡点之一。',
+  wafer: '<strong>⑤ 光刻胶晶圆与介质层：</strong>ArFi 在透镜与晶圆间充入超纯水（n≈1.44）抬高有效 NA；EUV 则全真空防吸收。光刻胶领域 KrF 国产多款稳定量产，ArF 验证上量，EUV 胶仍无国产。',
+  stage: '<strong>⑥ 双磁悬浮工件台与底座：</strong>TwinScan 并行架构（曝光台 1V 反向同步扫描 + 量测台预检测），配合花岗岩主动隔振基座。EUV 套刻精度约 1.1nm；国内华卓精科/启尔机电布局相关部件。'
+};
+document.querySelectorAll('.exp-part').forEach(el => {
+  el.addEventListener('click', () => {
+    const key = el.dataset.part;
+    if (PART_INFO[key]) expDetail.innerHTML = PART_INFO[key];
+  });
+});
+
+  });
+  patSeg.appendChild(b);
+});
+function drawPat() {
+  const svg = document.getElementById("patSvg");
+  const p = PAT[mode];
+  const span = 440;
+  const start = 50;
+  const step = span / p.n;
+  let html = '<rect width="540" height="132" fill="#05060b"/>';
+  html += '<line x1="40" y1="88" x2="500" y2="88" stroke="#334155" stroke-width="1"/>';
+  for (let i = 0; i < p.n; i++) {
+    const x = start + i * step + (step - p.w) / 2;
+    let color = "#4cc9f0";
+    if (mode === "LELE") color = i % 2 ? "#a78bfa" : "#4cc9f0";
+    if (mode === "SADP") color = i % 2 ? "#34d399" : "#38bdf8";
+    if (mode === "SAQP") color = ["#38bdf8", "#a78bfa", "#34d399", "#fbbf24"][i % 4];
+    html += '<rect x="' + x.toFixed(1) + '" y="26" width="' + p.w + '" height="60" rx="2" fill="' + color + '"/>';
+  }
+  html += '<text x="270" y="112" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">' + p.pitchLabel + '（同视场宽度对比示意）</text>';
+  svg.innerHTML = html;
+  document.getElementById("patNote").textContent = p.note;
+}
+drawPat();
+
+// 爆炸图展开与器件点击详情
+const btnToggleExplode = document.getElementById('btnToggleExplode');
+const expWrap = document.getElementById('expWrap');
+const expDetail = document.getElementById('expDetail');
+let isExploded = false;
+if (btnToggleExplode) {
+  btnToggleExplode.addEventListener('click', () => {
+    isExploded = !isExploded;
+    expWrap.classList.toggle('exploded', isExploded);
+    btnToggleExplode.textContent = isExploded ? '合拢爆炸图' : '展开爆炸图';
+  });
+}
+const PART_INFO = {
+  source: '<strong>① 光源系统：</strong>ASML 采用 Cymer LPP 路线，Trumpf 30kW CO₂ 激光以 50,000 滴/秒双脉冲轰击熔融锡滴产生 13.5nm EUV，2026-02 已宣布 1kW 稳定输出。国内 ArF 光源有科益虹源配套，EUV 光源（DPP/SSMB/LPP）尚未工程化。',
+  illum: '<strong>② 照明系统：</strong>通过蝇眼透镜组与微镜阵列对激光束进行匀光、偏振控制和照明孔径（σ）整形，决定光强均匀性与离轴照明分辨率提升能力。',
+  reticle: '<strong>③ 掩模版与 4V 掩模台：</strong>承载 4× 放大电路母版，EUV 改用反射式多层膜掩模。Hoya、AGC、Corning 主导掩模坯，Lasertec 接近垄断 EUV 掩模检测，是日本垄断最硬环节。',
+  optics: '<strong>④ 投影物镜系统：</strong>由 Zeiss 制造，DUV 为石英/萤石透镜组；EUV 为 6 片 Mo/Si 多层膜反射镜（面形精度 ~20pm），单镜反射率 ~70%，全光路光能利用率仅 ~1%，是整机最硬的卡点之一。',
+  wafer: '<strong>⑤ 光刻胶晶圆与介质层：</strong>ArFi 在透镜与晶圆间充入超纯水（n≈1.44）抬高有效 NA；EUV 则全真空防吸收。光刻胶领域 KrF 国产多款稳定量产，ArF 验证上量，EUV 胶仍无国产。',
+  stage: '<strong>⑥ 双磁悬浮工件台与底座：</strong>TwinScan 并行架构（曝光台 1V 反向同步扫描 + 量测台预检测），配合花岗岩主动隔振基座。EUV 套刻精度约 1.1nm；国内华卓精科/启尔机电布局相关部件。'
+};
+document.querySelectorAll('.exp-part').forEach(el => {
+  el.addEventListener('click', () => {
+    const key = el.dataset.part;
+    if (PART_INFO[key]) expDetail.innerHTML = PART_INFO[key];
+  });
+});
+
+</script>
+</body>
+</html>
